@@ -3,477 +3,259 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ПМ.11 — Подготовка к тесту по базам данных</title>
+<title>Прорешатор ПМ 01</title>
 <style>
-:root{
-  --bg:#020617; --bg2:#0f172a; --panel:#111827; --card:#0b1220; --line:#334155;
-  --text:#e5eefc; --muted:#94a3b8; --accent:#60a5fa; --accent2:#22c55e;
-  --bad:#ef4444; --warn:#f59e0b; --good:#22c55e; --violet:#8b5cf6;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:Inter,Arial,sans-serif;color:var(--text);
-  background:
-    radial-gradient(circle at top right, rgba(96,165,250,.14), transparent 28%),
-    radial-gradient(circle at top left, rgba(139,92,246,.10), transparent 24%),
-    linear-gradient(180deg, var(--bg), var(--bg2) 45%, #111827 100%);
-}
-.wrap{max-width:1500px;margin:0 auto;padding:22px}
-.hero,.panel,.question-card,.summary-card,.side-card{
-  background:rgba(15,23,42,.88);backdrop-filter: blur(12px);
-  border:1px solid rgba(148,163,184,.16); border-radius:24px;
-  box-shadow:0 10px 40px rgba(0,0,0,.25);
-}
-.hero{padding:24px;margin-bottom:18px}
-h1,h2,h3,p{margin:0}
-.subtitle{margin-top:10px;color:var(--muted);line-height:1.55}
-.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.badge{padding:8px 12px;border-radius:999px;background:#0b1220;border:1px solid var(--line);color:#cbd5e1;font-size:13px}
-.main{display:grid;grid-template-columns:1.25fr .85fr;gap:18px}
-@media (max-width:1180px){.main{grid-template-columns:1fr}}
-.panel{padding:18px}
-.topbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
-button,select,input{
-  border:1px solid var(--line);background:#0b1220;color:var(--text);
-  border-radius:16px;padding:11px 14px;font-size:14px;
-}
-button{cursor:pointer;transition:.15s transform,.15s border-color,.15s background}
-button:hover{transform:translateY(-1px);border-color:#60a5fa;background:#111c31}
-button.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#3b82f6}
-button.good{background:linear-gradient(135deg,#15803d,#166534);border-color:#22c55e}
-button.warn{background:linear-gradient(135deg,#b45309,#92400e);border-color:#f59e0b}
-button.violet{background:linear-gradient(135deg,#7c3aed,#6d28d9);border-color:#8b5cf6}
-button.danger{background:linear-gradient(135deg,#b91c1c,#991b1b);border-color:#ef4444}
-.question-card{padding:20px;min-height:580px}
-.qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.qmeta{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:7px 10px;border-radius:999px;background:#0b1220;border:1px solid var(--line);font-size:13px;color:#cbd5e1}
-.qtitle{font-size:27px;line-height:1.34;font-weight:800;margin:16px 0}
-.options{display:grid;gap:12px}
-.option{
-  width:100%;text-align:left;padding:16px 18px;border-radius:18px;
-  border:1px solid var(--line);background:#10192d;color:var(--text);
-}
-.option small{display:block;color:var(--muted);margin-top:6px}
-.option.selected{outline:2px solid rgba(96,165,250,.7);background:#13213b}
-.option.correct{border-color:rgba(34,197,94,.7);background:rgba(34,197,94,.14)}
-.option.wrong{border-color:rgba(239,68,68,.8);background:rgba(239,68,68,.14)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.answer-box{
-  margin-top:16px;padding:16px;border-radius:18px;
-  border:1px solid rgba(96,165,250,.25);background:rgba(59,130,246,.08);display:none;
-}
-.answer-box.show{display:block}
-.answer-title{font-weight:700;margin-bottom:8px}
-.progress{height:12px;border-radius:999px;background:#0b1220;border:1px solid var(--line);overflow:hidden}
-.progress>div{height:100%;background:linear-gradient(90deg,#22c55e,#60a5fa);width:0%}
-.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-@media (max-width:700px){.grid2,.grid3{grid-template-columns:1fr} .qtitle{font-size:23px}}
-.summary-card,.side-card{padding:18px}
-.big{font-size:30px;font-weight:800;margin-top:6px}
-.label{color:var(--muted);font-size:14px}
-.list{max-height:700px;overflow:auto;display:grid;gap:9px;margin-top:12px;padding-right:2px}
-.item{
-  border:1px solid var(--line);background:#0b1220;border-radius:16px;padding:12px;
-  cursor:pointer;transition:.15s background,.15s border-color;
-}
-.item:hover{background:#111c31;border-color:#60a5fa}
-.item.active{border-color:#22c55e;background:#10201a}
-.item-line{display:flex;justify-content:space-between;gap:8px}
-.tiny{font-size:12px;color:var(--muted)}
-.searchbar{display:flex;flex-wrap:wrap;gap:10px}
-.searchbar input{flex:1;min-width:200px}
-.footer-note{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.45}
-.kbd{padding:2px 7px;border:1px solid var(--line);border-radius:8px;background:#020617}
-hr.sep{border:none;border-top:1px solid rgba(148,163,184,.14);margin:16px 0}
+  :root{
+    --bg:#0f1220; --card:#1a1f33; --card2:#222840; --text:#eef1f8; --muted:#9aa3c0;
+    --accent:#5b8cff; --accent2:#7aa2ff; --green:#27c08a; --green-bg:#10402f; --red:#ff5d6c; --red-bg:#3d1620;
+    --border:#2c3354; --shadow:0 6px 24px rgba(0,0,0,.35);
+  }
+  [data-theme="light"]{
+    --bg:#f3f5fb; --card:#ffffff; --card2:#f0f3fb; --text:#1a1f33; --muted:#697089;
+    --accent:#3b6fff; --accent2:#2f5fe0; --green:#129c6b; --green-bg:#dcf6ec; --red:#e23a4c; --red-bg:#fde3e6;
+    --border:#e2e6f2; --shadow:0 6px 24px rgba(40,60,120,.12);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.5;
+    padding:16px; max-width:760px; margin:0 auto; min-height:100vh;
+  }
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  h1{font-size:22px;margin:0;font-weight:800;letter-spacing:-.3px}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .icon-btn{background:var(--card);border:1px solid var(--border);color:var(--text);
+    border-radius:12px;padding:9px 12px;font-size:18px;cursor:pointer;line-height:1}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;
+    padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--accent);color:#fff;border:none;border-radius:14px;
+    padding:15px 20px;font-size:16px;font-weight:700;cursor:pointer;width:100%;
+    transition:transform .05s ease, filter .15s ease}
+  .btn:active{transform:scale(.985)}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.secondary{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;gap:10px}
+  .row .btn{width:auto;flex:1}
+  .seg{display:flex;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:4px;margin-bottom:14px}
+  .seg button{flex:1;border:none;background:transparent;color:var(--muted);padding:11px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+  .seg button.active{background:var(--accent);color:#fff}
+  select{width:100%;padding:13px;border-radius:12px;border:1px solid var(--border);
+    background:var(--card2);color:var(--text);font-size:15px;margin-bottom:14px;appearance:none}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted);font-weight:600}
+  .tag{background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:4px 11px;font-size:12px;color:var(--accent2);font-weight:700}
+  .progress{height:8px;background:var(--card2);border-radius:999px;overflow:hidden;margin-bottom:18px;border:1px solid var(--border)}
+  .progress > i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s ease}
+  .q{font-size:18px;font-weight:700;margin:6px 0 16px}
+  .opt{display:flex;align-items:flex-start;gap:12px;border:1.5px solid var(--border);
+    background:var(--card2);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;transition:border-color .12s,background .12s}
+  .opt:hover{border-color:var(--accent)}
+  .opt.sel{border-color:var(--accent);background:rgba(91,140,255,.12)}
+  .opt .mark{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--border);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--muted)}
+  .opt.sel .mark{border-color:var(--accent);background:var(--accent);color:#fff}
+  .opt .txt{flex:1;padding-top:2px}
+  .opt.correct{border-color:var(--green);background:var(--green-bg)}
+  .opt.correct .mark{border-color:var(--green);background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:var(--red-bg)}
+  .opt.wrong .mark{border-color:var(--red);background:var(--red);color:#fff}
+  .score{text-align:center;padding:8px 0 4px}
+  .score .big{font-size:46px;font-weight:900;letter-spacing:-1px}
+  .score .pct{color:var(--muted);font-weight:700;margin-top:2px}
+  .ring{font-size:54px;margin-bottom:6px}
+  .rev-q{font-weight:700;margin:4px 0 12px;font-size:16px}
+  .rev-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+  .badge.ok{background:var(--green-bg);color:var(--green)}
+  .badge.no{background:var(--red-bg);color:var(--red)}
+  .hint{font-size:13px;color:var(--muted);margin-top:6px}
+  .center{text-align:center}
+  .footer{color:var(--muted);font-size:12px;text-align:center;margin:18px 0 6px}
+  ul.li{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+  ul.li li{margin-bottom:4px}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="hero">
-    <h1>ПМ.11 — сайт для подготовки к тесту по базам данных</h1>
-    <p class="subtitle">Тренажёр собран по двум Word-пакетам: <b>семестр 1</b> и <b>семестр 2</b>. Можно учить в режиме карточек, запускать мини-экзамен на 10 вопросов, проходить полный прогон, искать по формулировкам и отмечать сложные вопросы. Внутри лежит только один зафиксированный ключ ответов под эти пакеты.</p>
-    <div class="badges">
-      <span class="badge">131 вопрос</span>
-      <span class="badge">2 документа</span>
-      <span class="badge">режим обучения</span>
-      <span class="badge">экзамен 10</span>
-      <span class="badge">полный экзамен</span>
-      <span class="badge">поиск и фильтры</span>
-      <span class="badge">сохранение прогресса</span>
-    </div>
+<header>
+  <div>
+    <h1>🎯 Прорешатор ПМ 01</h1>
+    <div class="sub">Подготовка к экзамену — билеты по 10 вопросов</div>
   </div>
+  <button class="icon-btn" id="theme" title="Тема">🌙</button>
+</header>
 
-  <div class="main">
-    <div class="panel">
-      <div class="topbar">
-        <button id="prevBtn">← Назад</button>
-        <button id="nextBtn">Следующий →</button>
-        <button id="randomBtn">Случайный</button>
-        <button class="good" id="studyBtn">Режим обучения</button>
-        <button class="primary" id="exam10Btn">Экзамен 10</button>
-        <button class="warn" id="examAllBtn">Экзамен все</button>
-        <button class="violet" id="examSem1Btn">Экзамен семестр 1</button>
-        <button class="violet" id="examSem2Btn">Экзамен семестр 2</button>
-        <button id="toggleAnswerBtn">Показать ответ</button>
-        <button id="starBtn">★ В сложные</button>
-        <button class="danger" id="resetBtn">Сбросить всё</button>
-      </div>
-
-      <div class="question-card">
-        <div class="qhead">
-          <div class="qmeta">
-            <span class="pill" id="qnum">Вопрос</span>
-            <span class="pill" id="sourcePill">Источник</span>
-            <span class="pill" id="blockPill">Блок</span>
-            <span class="pill" id="modePill">Обучение</span>
-            <span class="pill" id="progressPill">0 / 0</span>
-          </div>
-          <div class="qmeta">
-            <span class="pill" id="statusPill">Без ответа</span>
-          </div>
-        </div>
-
-        <div class="qtitle" id="qtitle">Загрузка...</div>
-        <div class="options" id="options"></div>
-
-        <div class="actions">
-          <button id="submitExamBtn" class="primary" style="display:none">Завершить экзамен</button>
-        </div>
-
-        <div class="answer-box" id="answerBox">
-          <div class="answer-title" id="answerTitle"></div>
-          <div id="answerNote"></div>
-        </div>
-
-        <div class="grid3">
-          <div class="summary-card">
-            <div class="label">Отвечено</div>
-            <div class="big" id="answeredCount">0</div>
-          </div>
-          <div class="summary-card">
-            <div class="label">Правильно</div>
-            <div class="big" id="correctCount">0</div>
-          </div>
-          <div class="summary-card">
-            <div class="label">Ошибки</div>
-            <div class="big" id="wrongCount">0</div>
-          </div>
-        </div>
-
-        <div style="margin-top:16px" class="label">Прогресс</div>
-        <div class="progress" style="margin-top:8px"><div id="bar"></div></div>
-
-        <div class="footer-note">
-          В обучении можно сразу открывать правильный ответ. В экзамене ответы открываются после завершения. 
-          Сложные вопросы можно кидать в избранное кнопкой <span class="kbd">★</span>.
-        </div>
-      </div>
-    </div>
-
-    <div class="side-card">
-      <h2>Навигация</h2>
-      <div class="searchbar" style="margin-top:12px">
-        <input id="searchInput" placeholder="Поиск по вопросу или варианту">
-        <select id="sourceFilter">
-          <option value="all">Все источники</option>
-          <option value="Семестр 1">Семестр 1</option>
-          <option value="Семестр 2">Семестр 2</option>
-        </select>
-        <select id="blockFilter">
-          <option value="all">Все блоки</option>
-          <option value="Базы данных и SQL">Семестр 1: Базы данных и SQL</option>
-          <option value="Безопасность БД">Семестр 2: Безопасность БД</option>
-          <option value="Backup / Restore">Семестр 2: Backup / Restore</option>
-          <option value="Аутентификация / Авторизация / Роли">Семестр 2: Аутентификация / Авторизация / Роли</option>
-        </select>
-        <select id="filterSelect">
-          <option value="all">Все</option>
-          <option value="unanswered">Без ответа</option>
-          <option value="correct">Правильные</option>
-          <option value="wrong">Ошибки</option>
-          <option value="starred">Сложные</option>
-        </select>
-      </div>
-
-      <div class="grid2">
-        <div class="summary-card">
-          <div class="label">Всего</div>
-          <div class="big" id="totalCount">131</div>
-        </div>
-        <div class="summary-card">
-          <div class="label">Сложные</div>
-          <div class="big" id="starredCount">0</div>
-        </div>
-      </div>
-
-      <div class="list" id="questionList"></div>
-    </div>
-  </div>
-</div>
+<div id="app"></div>
+<div class="footer">Все ответы проверены и работают офлайн • удачи на экзамене!</div>
 
 <script>
-const QUESTIONS = [{"id": "s1-1", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 1, "displayNum": "С1 #1", "q": "Базы данных – это", "options": ["Сложная программа, направленная на учет входящей информации", "Специальным образом организованная и хранящаяся на внешнем носителе совокупность взаимосвязанных данных о некотором объекте", "Бесконечный объем данных, постоянно управляющийся с помощью СУБД", "Совокупность программ для хранения и обработки больших объемов информации"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-2", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 2, "displayNum": "С1 #2", "q": "Основное отличие реляционной БД", "options": ["Строго древовидная структура", "Представлена в виде графов", "Данные организовываются в виде отношений", "Нет правильного ответа"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-3", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 3, "displayNum": "С1 #3", "q": "Слово Null в базе данных используется для обозначения", "options": ["Пустых значений", "Нулевых значений", "Столбцов, которые не обязательно должны иметь значение", "Столбцов, которые обязательно должны иметь значение"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-4", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 4, "displayNum": "С1 #4", "q": "Информационный объект – это", "options": ["Концептуальная, логическая и физическая модель", "Описание некоторой предметной области – реального объекта, процесса, явления или события", "Область информационной системы", "Совокупность определенным образом организованной информации"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-5", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 5, "displayNum": "С1 #5", "q": "Для первичного ключа ложно утверждение", "options": ["Первичный ключ может принимать значение Null", "В таблице может быть назначен только один первичный ключ", "Первичный ключ может быть простым и составным", "Первичный ключ однозначно определяет каждую запись в таблице"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-6", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 6, "displayNum": "С1 #6", "q": "Построенная модель не должна содержать избыточную информацию", "options": ["Наименование, количество, цена, дата окончания срока хранения", "Наименование, количество, дата окончания срока хранения, общая сумма", "Наименование, количество, цена, дата окончания срока хранения, текущая дата", "Наименование, количество, цена, текущая дата, дата окончания срока хранения, общая сумма"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-7", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 7, "displayNum": "С1 #7", "q": "Мощность отношения равна 5. Это значит", "options": ["В отношении 5 записей", "В отношении 5 столбцов", "В отношении 5 внешних ключа", "В базе данных 5 таблиц"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-8", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 8, "displayNum": "С1 #8", "q": "Для таблицы реляционной базы данных ложно утверждение, что …", "options": ["Все элементы записи в таблице содержат один тип данных", "Все элементы в одном столбце имеют один тип данных", "В таблице нет двух одинаковых записей", "Каждый столбец таблицы имеет уникальное имя"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-9", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 9, "displayNum": "С1 #9", "q": "Первичный ключ в реляционной базе данных служит для", "options": ["Указания типа поля", "Связи между различными таблицами в реляционной базе данных", "Однозначного выделения записи в базе данных", "Организации новой структуры данных"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-10", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 10, "displayNum": "С1 #10", "q": "Эти ограничения целостности отвечают за то, чтобы в соответствующем поле базы данных были допустимые значения", "options": ["Прикладная целостность", "Доменная целостность", "Ссылочная целостность", "Сущностная целостность"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-11", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 11, "displayNum": "С1 #11", "q": "Атрибут, который применяется для принудительного установления связи между данными в двух таблицах и обеспечивает однозначную логическую связь между этими таблицами", "options": ["Первичный ключ", "Главное поле", "Внешний ключ", "Кортеж"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-12", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 12, "displayNum": "С1 #12", "q": "Степень отношения равна 3. Это значит", "options": ["В отношении 3 записи", "В отношении 3 столбца", "В отношении 3 внешних ключа", "В базе данных 3 таблицы"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-13", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 13, "displayNum": "С1 #13", "q": "Схема отношения – это", "options": ["Строка таблицы", "Заголовок столбца таблицы", "Строка заголовков столбцов таблицы", "Тело таблицы"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-14", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 14, "displayNum": "С1 #14", "q": "Основными понятиями иерархической базы данных являются", "options": ["Уровень, узел, связь", "Отношение, атрибут, кортеж", "Таблица, столбец строка", "Таблица, поле, запись"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-15", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 15, "displayNum": "С1 #15", "q": "Строка таблицы – это", "options": ["Атрибут", "Кортеж", "Отношение", "Домен"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-16", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 16, "displayNum": "С1 #16", "q": "Атрибут отношения – это", "options": ["Заголовок столбца таблицы", "Строка таблицы", "Тип значений элементов таблицы", "Строка заголовков столбцов таблицы"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-17", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 17, "displayNum": "С1 #17", "q": "Если нескольким записям основной таблицы соответствует несколько записей дополнительной таблицы, то это связь типа", "options": ["1:1", "1:M", "M:M", "Все ответы правильные"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-18", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 18, "displayNum": "С1 #18", "q": "Этот уровень архитектуры ANSI/SPARC наиболее близок к прикладным программистам и конечным пользователям", "options": ["Внутренний", "Внешний", "Концептуальный", "Логический"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-19", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 19, "displayNum": "С1 #19", "q": "Эта модель базы данных строится с учетом возможностей по организации и хранению данных, представляемых системой управления базой данных, определяет используемые запоминающие устройства и способы организации данных в среде хранения", "options": ["Даталогическая", "Инфологическая", "Физическая", "Концептуальная"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-20", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 20, "displayNum": "С1 #20", "q": "Процесс улучшения структуры базы данных, который заключается в уменьшении дублирования данных и устранения избыточных зависимостей, что помогает улучшать целостность данных, уменьшает сложность системы и улучшает производительность запросов к базе данных", "options": ["Структуризация данных", "Нормализация данных", "Зависимость данных", "Модификация данных"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-21", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 21, "displayNum": "С1 #21", "q": "Нормализация данных – это", "options": ["Приведение отношения к 1НФ", "Процесс уменьшения избыточности информации в базе данных", "Избыточное дублирование данных", "Создание таблиц"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-22", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 22, "displayNum": "С1 #22", "q": "Признак, свидетельствующий о нарушении 1НФ", "options": ["Наличие функциональной зависимости не ключевых атрибутов от полного ключа", "Наличие не ключевых атрибутов со множественными значениями", "Наличие функциональной зависимости не ключевых атрибутов от части ключа", "Наличие не ключевых атрибутов функционально зависимых от не ключевого атрибута"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-23", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 23, "displayNum": "С1 #23", "q": "Утверждение, соответствующее процедуре Нормализация отношений", "options": ["Процедура выбора кортежей, удовлетворяющих заданным ограничениям на значения определенных атрибутов", "Объединение двух отношений с одинаковой схемой", "Выполнение операций реляционной алгебры", "Преобразование отношения путем разбиения на более простые с целью исключения нежелательных зависимостей между атрибутами"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-24", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 24, "displayNum": "С1 #24", "q": "Сколько кортежей будет входить в тело отношения со схемой (Разряд, Оклад) после приведения исходного отношения к 3НФ?", "options": ["4", "3", "8", "2"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-25", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 25, "displayNum": "С1 #25", "q": "Выберите правильные утверждения", "options": ["Процесс проектирования базы данных с использованием метода нормальных форм является итерационным", "Избыточность данных проявляется в том, что в нескольких записях таблицы одна и та же информация не повторяется", "Простой атрибут – это атрибут, значения которого не являются атомарными, то есть их можно разделить на части", "Каждая следующая нормальная форма не сохраняет свойства предшествующих нормальных форм"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-26", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 26, "displayNum": "С1 #26", "q": "Наличие в отношении функциональной зависимости между не ключевыми атрибутами свидетельствует:", "options": ["О соблюдении требований 2НФ", "О соблюдении требований 3НФ", "О нарушении требований 1НФ", "О нарушении требований 3НФ"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-27", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 27, "displayNum": "С1 #27", "q": "Расположить в порядке выполнения этапы 1) проектирование 2) эксплуатация и сопровождение 3) предпроектная подготовка 4) реализация базы данных", "options": ["4, 3, 2, 1", "3, 1, 4, 2", "3, 1, 2, 4", "2, 3, 1, 4"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-28", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 28, "displayNum": "С1 #28", "q": "Сущности, атрибуты, связи между объектами – это основные элементы", "options": ["СУБД", "Физической модели", "ER-модели", "Диаграммы"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-29", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 29, "displayNum": "С1 #29", "q": "В столбце с первичным ключом значения в разных строках", "options": ["Должны повторяться", "Не должны повторяться", "Могут быть всегда одинаковыми", "Могут отсутствовать"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-30", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 30, "displayNum": "С1 #30", "q": "Каждой конкретной СУБД соответствует своя собственная реализация SQL, в целом поддерживающая определенный стандарт, но имеющая свои особенности. Эти реализации называются", "options": ["Способами", "Вариантами", "Диалектами", "Отличия"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-31", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 31, "displayNum": "С1 #31", "q": "Они указывают на свойства данных, на операции, которые можно производить с данными, и необходимый объем для хранения данных", "options": ["Варианты данных", "Группы данных", "Значения данных", "Типы данных"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-32", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 32, "displayNum": "С1 #32", "q": "Совокупность реальных объектов (сущностей), которые представляют интерес для пользователей", "options": ["Модель данных", "Репозиторий", "База данных", "Предметная область"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-33", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 33, "displayNum": "С1 #33", "q": "Свойство базы данных, означающее, что она содержит полную, непротиворечивую и адекватно отражающую предметную область информации", "options": ["Надежность базы данных", "Независимость базы данных", "Безопасность базы данных", "Целостность базы данных"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-34", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 34, "displayNum": "С1 #34", "q": "Обычная хранимая процедура, которая вызывается автоматически при выполнении определенного действия над таблицей или представлением, которое может произойти в базе данных", "options": ["Триггер", "Запрос", "Представление", "Действие"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-35", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 35, "displayNum": "С1 #35", "q": "Конечные пользователи – это", "options": ["Администраторы баз данных", "Основная категория пользователей в интересах которых создается банк данных", "Клиенты фирм, просматривающие каталог продукции", "Сотрудники, работающие со специально разработанными для них программами, которые обеспечивают автоматизацию их деятельности при выполнении должностных обязанностей"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-36", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 36, "displayNum": "С1 #36", "q": "Выбрать верное утверждение", "options": ["Таблица, содержащая внешний ключ, является главной таблицей", "Таблица, содержащая первичный ключ, является подчиненной", "Таблица, содержащая внешний ключ является подчиненной", "Кортеж – это двумерная таблица"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-37", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 37, "displayNum": "С1 #37", "q": "В реляционной базе данных отношение – это", "options": ["Вложенные атрибуты", "Связь между таблицами", "Связь между атрибутами", "Двумерная таблица"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-38", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 38, "displayNum": "С1 #38", "q": "Наличие в отношении не ключевых атрибутов с множественными значениями свидетельствует", "options": ["О соблюдении требований 2НФ", "О нарушении требований 1НФ", "О нарушении требований 3НФ", "О соблюдении требований 1НФ"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-39", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 39, "displayNum": "С1 #39", "q": "Самый продолжительный этап в жизненном цикле базы данных:", "options": ["Проектирование", "Предпроектная подготовка", "Эксплуатация и сопровождение", "Создание базы данных"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-40", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 40, "displayNum": "С1 #40", "q": "Выбрать правильный запрос для вставки новой записи в таблицу Persons, причем в поле LastName вставить значение Olsen", "options": ["INSERT INTO Persons (‘Olsen’) INTO LastName", "INSERT INTO Persons (‘Olsen’) VALUES LastName", "INSERT INTO Persons (LastName) VALIES (‘Olsen’)", "INSERT (‘Olsen’) INTO Persons (LastName)"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-41", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 41, "displayNum": "С1 #41", "q": "Выбрать все записи из таблицы \"Persons\", упорядоченных по полю FirstName в обратном порядке", "options": ["SELECT * FROM Persons ORDER BY FirstName ASC", "SELECT * FROM Persons SORT BY 'FirstName' ACS", "SELECT * FROM Persons ORDER 'FirstName' DESC", "SELECT * FROM Persons ORDER BY FirstName DESC"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-42", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 42, "displayNum": "С1 #42", "q": "С помощью этого аргумента можно избавиться от дублирования данных при создании запроса SQL", "options": ["GROUP BY", "DISTINCT", "DISPLASE", "DROP"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-43", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 43, "displayNum": "С1 #43", "q": "С помощью этой команды SQL можно удалить все содержание таблицы", "options": ["DELETE FROM", "DROP TABLE", "UPDATE", "DROP"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-44", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 44, "displayNum": "С1 #44", "q": "Изменить значение Hansen на Nilsen в столбце LastName, таблицы Persons", "options": ["MODIFY Persons SET LastName='Nilsen' WHERE LastName='Hansen'", "UPDATE Persons SET LastName='Nilsen' WHERE LastName='Hansen'", "UPDATE Persons SET LastName='Nilsen' INTO LastName='Hansen'", "MODIFY Persons SET LastName='Hansen' INTO LastName='Nilsen"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-45", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 45, "displayNum": "С1 #45", "q": "Этот тип связи между таблицами одной базы данных образуется, когда объединяют два поля с первичными ключами", "options": ["Многие ко многим", "Один ко многим", "Один к одному", "тип связи отсутствует"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-46", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 46, "displayNum": "С1 #46", "q": "Правильный SQL запрос для вставки новой записи в таблицу \"Persons\"", "options": ["INSERT ('Jimmy', 'Jackson') INTO Persons", "INSERT VALUES ('Jimmy', 'Jackson') INTO Persons", "INSERT INTO Persons VALUES ('Jimmy', 'Jackson')", "INSERT INTO Persons (Name, LastName) VALUES ('Jimmy', 'Jackson')"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-47", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 47, "displayNum": "С1 #47", "q": "Этот тип связи между таблицами одной базы данных образуется, когда объединяется поле с первичным ключом с полем без ключа", "options": ["Один к одному", "Один ко многим", "Многие ко многим", "Тип связи отсутствует"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-48", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 48, "displayNum": "С1 #48", "q": "Вывести количество записей, хранящихся в таблице Persons", "options": ["SELECT COLUMNS() FROM Persons", "SELECT COUNT() FROM Persons", "SELECT COUNT(*) FROM Persons", "SELECT COUNT(Persons)"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-49", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 49, "displayNum": "С1 #49", "q": "Приведен запрос: SELECT productName + ‘ (‘ + manufacturer + ‘)’ AS modelName, price INTO ProductSummary FROM Products В запросе создается таблица (какая?), созданная таблица будет иметь столбцы (сколько?), столбцы будут взяты из таблицы (какой?). Ответы на вопросы перечисляются через запятую", "options": ["ProductSummary, два столбца, Products", "ProductSummary, три столбца, Products", "ProductSummary, три столбца, ProductSummary", "Products, два столбца, ProductSummary"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-50", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 50, "displayNum": "С1 #50", "q": "Необходимо, чтобы столбец отношения имел уникальное значение, в этом случае для него можно определить", "options": ["CHECK", "UNIQUE", "IDENTITY", "DEFAULT"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-51", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 51, "displayNum": "С1 #51", "q": "Инструкции INSERT, SELECT, UPDATE, DELEAT относятся к языку", "options": ["DDL", "DCL", "DML", "Все ответы верны"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-52", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 52, "displayNum": "С1 #52", "q": "Как исключить наличие повторяющихся записей в таблице", "options": ["Определить внешний ключ", "Проиндексировать поля таблицы", "Упорядочить строки таблицы", "Нет правильного ответа"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-53", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 53, "displayNum": "С1 #53", "q": "DDL – это язык", "options": ["Манипулирования данными", "Определения данных", "Управления данными", "Нет правильного ответа"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-54", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 54, "displayNum": "С1 #54", "q": "DСL – это язык", "options": ["Манипулирования данными", "Определения данных", "Управления данными", "Нет правильного ответа"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-55", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 55, "displayNum": "С1 #55", "q": "DML – это язык", "options": ["Манипулирования данными", "Определения данных", "Управления данными", "Нет правильного ответа"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-56", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 56, "displayNum": "С1 #56", "q": "Этот оператор обеспечивает соединение таблиц", "options": ["JOIN", "INTO", "UNITE", "UPDATE"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-57", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 57, "displayNum": "С1 #57", "q": "Запрос INSERT INTO Students (id, surname) VALUES (15, ‘Sanin’);", "options": ["Добавляет новую строку с id 15 и surname ‘Sanin’ в таблицу Students", "Добавляет два новых атрибута с id 15 и surname ‘Sanin’ в таблицу Students", "Обновляет значения у атрибутов id и surname в таблице Students", "Удаляет строку с id 15 и surname ‘Sanin’ из таблицы Students"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-58", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 58, "displayNum": "С1 #58", "q": "Этот запрос обновит значение age до 30 в таблице Persons, если name равно Anton", "options": ["MODIFY Persons SET age=30 WHERE name=’Anton’", "UPDATE Persons SET age=30 AND name=’Anton’", "CHANGE Persons SET age=30 WHERE name=’Anton’", "UPDATE Persons SET age=30 WHERE name=’Anton’"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-59", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 59, "displayNum": "С1 #59", "q": "Имеется база данных интернет-магазина. В этой базе данных имеются таблицы: - Покупатели – хранит информацию по клиентам (ФИО, логин, пароль и т.п.); - Заказы - содержит номер заказа, комментарий, дату поставки, покупателя (который сделал заказ) и т.д.; - Товары – id товара, наименование, цена, остатки и т.п.; - Заказанные товары – хранит информацию о заказанных товарах (заказ, товар, количество) Какой тип отношения между таблицами Покупатели и Заказы?", "options": ["Один к одному", "Один ко многим", "Многие ко многим", "Таблицы никак не связаны"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-60", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 60, "displayNum": "С1 #60", "q": "Имеется база данных интернет-магазина. В этой базе данных имеются таблицы: - Покупатели – хранит информацию по клиентам (ФИО, логин, пароль и т.п.); - Заказы - содержит номер заказа, комментарий, дату поставки, покупателя (который сделал заказ) и т.д.; - Товары – id товара, наименование, цена, остатки и т.п.; - Заказанные товары – хранит информацию о заказанных товарах (заказ, товар, количество) Какой тип отношения между таблицами Товары и Заказы?", "options": ["Один к одному", "Один ко многим", "Многие ко многим", "Таблицы никак не связаны"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-61", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 61, "displayNum": "С1 #61", "q": "Имеется база данных из одной таблицы Сотрудники. Таблица содержит столбцы: - id – уникальный идентификатор сотрудника; - ФИО – содержит фамилию, имя, отчество сотрудника; - Дата рождения – дата рождения сотрудника; - id отдела – идентификатор отдела, в котором работает сотрудник; - Отдел – наименование отдела, в котором работает сотрудник В какой нормальной форме находится база данных?", "options": ["В первой нормальной форме", "Во второй нормальной форме", "В третьей нормальной форме", "Ни одна нормальная форма не соблюдена"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-62", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 62, "displayNum": "С1 #62", "q": "Какой SQL запрос может формировать следующую таблицу", "options": ["SELECT summa, ABS (summa) AS integer, FROM orders", "SELECT summa, ROUND (summa,2) AS integer, FROM orders", "SELECT summa, FLOAR (summa) AS integer, FROM orders", "SELECT summa, CEILING (summa) AS integer, FROM orders"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-63", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 63, "displayNum": "С1 #63", "q": "Заполните пробелы в запросе SELECT ______, Country FROM ________, который возвращает имена заказчиков и страны, где они находятся, из таблицы Customers", "options": ["*, Customers", "NULL, Customers", "Name, Customers", "Customers, *"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-64", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 64, "displayNum": "С1 #64", "q": "Имеются элементы запроса: 1) ORDER BY Name; 2) WHERE Age<19; 3) FROM Students; 4) SELECT Name, Surname. В каком порядке их нужно расположить, чтобы выполнить поиск имен и фамилий студентов в возрасте до 19 лет с сортировкой по имени?", "options": ["1, 4, 2, 3", "4, 2, 3, 1", "4, 3, 2, 1", "1, 2, 3, 4"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-65", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 65, "displayNum": "С1 #65", "q": "Дана таблица Persons Результат выполнения запроса: SELECT avg (age) FROM Persons", "options": ["150", "75", "Запрос не выполнится", "100"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-66", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 66, "displayNum": "С1 #66", "q": "Обеспечивается системой первичных и внешних ключей", "options": ["Ссылочная целостность", "Доменная целостность", "Прикладная целостность", "Нет правильного ответа"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-67", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 67, "displayNum": "С1 #67", "q": "Противоречия в базе данных или существенные сложности в обработке данных, вызванные состоянием структуры таблиц базы данных", "options": ["Структуризация данных", "Аномалии", "Ошибки", "Нормализация"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-68", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 68, "displayNum": "С1 #68", "q": "Чем выше нормальная форма, тем аномалий в базе данных будет", "options": ["Больше", "Меньше", "Количество аномалий не зависит от нормальной формы", "Нормализация базы данных не связана с аномалиями"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-69", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 69, "displayNum": "С1 #69", "q": "Таблица, в которой все не ключевые атрибуты полностью зависят от первичного составного ключа находится", "options": ["В 1НФ", "В 2НФ", "В 3НФ", "Наличие такой зависимости не связано с нормальными формами"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s1-70", "source": "Семестр 1", "block": "Базы данных и SQL", "num": 70, "displayNum": "С1 #70", "q": "SQL-запрос на выборку, который пользователь воспринимает как некоторое виртуальное отношение", "options": ["Кластер", "Представление", "Триггер", "Индекс"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 1. Ключ ответов зафиксирован и используется без изменений."}, {"id": "s2-sec-1", "source": "Семестр 2", "block": "Безопасность БД", "num": 1, "displayNum": "С2-Без #1", "q": "К чему может привести несоблюдение основных требований безопасности по отношению к БД?", "options": ["Утечка данных, значительное замедление, полная неработоспособность сервиса", "Замедление, выход из строя базы данных", "Утечка данных, полная потеря контроля, финансовые убытки", "Замедление, выход из строя, полная потеря контроля"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-2", "source": "Семестр 2", "block": "Безопасность БД", "num": 2, "displayNum": "С2-Без #2", "q": "Что такое безопасность данных?", "options": ["Это комплекс мер, направленных на защиту информации от несанкционированного доступа", "Это состояние защищенности, при котором обеспечивается конфиденциальность, целостность и доступность данных", "Это состояние, при котором гарантируется, что информация остается доступной только санкционированному кругу пользователей", "Это совокупность методов, средств и мер, направленных на защиту информации и информационных ресурсов от различных угроз"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-3", "source": "Семестр 2", "block": "Безопасность БД", "num": 3, "displayNum": "С2-Без #3", "q": "Какое преимущество даёт состояние целостности для БД?", "options": ["Исключает возможность изменения параметров БД и несанкционированное ее использование", "Позволяет пользователям восстанавливать данные в БД после сбоя или атаки", "Исключает несанкционированное изменение структуры и содержания данных", "Позволяет пользователям создавать отчеты на основе данных БД без ошибок"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-4", "source": "Семестр 2", "block": "Безопасность БД", "num": 4, "displayNum": "С2-Без #4", "q": "Конфиденциальность отвечает за:", "options": ["Доступность к данным санкционированным пользователям по их первому требованию", "Обеспечение доступа к данным только администратору БД", "Регламентирование взаимодействие работников с техническими средствами и между собой", "Обеспечение доступа к данным только санкционированным пользователям"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-5", "source": "Семестр 2", "block": "Безопасность БД", "num": 5, "displayNum": "С2-Без #5", "q": "Термин целостности информации означает что", "options": ["Данные не были изменены при выполнении какой-либо операции над ними", "Данные не были повреждены в ходе изменений", "Данные являются полными и отражающими суть", "Данные защищены от несанкционированного доступа"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-6", "source": "Семестр 2", "block": "Безопасность БД", "num": 6, "displayNum": "С2-Без #6", "q": "К нарушению целостности ведут:", "options": ["Изменение параметров", "Случайное удаление файлов", "Утечки данных", "Несанкционированный доступ"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-7", "source": "Семестр 2", "block": "Безопасность БД", "num": 7, "displayNum": "С2-Без #7", "q": "Доступность информации это", "options": ["Состояние, при котором данные, могут быть использованы всеми, кто имеет доступ к БД", "Состояние, при котором данные, могут быть использованы только администраторами", "Состояние информации, при котором субъекты, имеющие права доступа, могут реализовать их беспрепятственно", "Состояние, при котором данные, могут быть использованы всеми, даже неавторизованными пользователями"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-8", "source": "Семестр 2", "block": "Безопасность БД", "num": 8, "displayNum": "С2-Без #8", "q": "Уровень прикладного программного обеспечения отвечает за", "options": ["Хранение и обработку данных ИС", "Функционирование СУБД и иного ПО", "Взаимодействие информационных серверов и потребителей информации", "Взаимодействие с пользователем"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-9", "source": "Семестр 2", "block": "Безопасность БД", "num": 9, "displayNum": "С2-Без #9", "q": "Уровень операционной системы отвечает за", "options": ["Взаимодействие с пользователем", "Хранение и обработку данных ИС", "Функционирование СУБД и иного ПО", "Взаимодействие информационных серверов и потребителей информации"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-10", "source": "Семестр 2", "block": "Безопасность БД", "num": 10, "displayNum": "С2-Без #10", "q": "Уровень средств доставки отвечает за", "options": ["Хранение и обработку данных ИС", "Взаимодействие информационных серверов и потребителей информации4", "Функционирование СУБД и иного ПО4", "Взаимодействие с пользователем"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-11", "source": "Семестр 2", "block": "Безопасность БД", "num": 11, "displayNum": "С2-Без #11", "q": "Уровень СУБД отвечает за", "options": ["Хранение и обработку данных ИС", "Взаимодействие с пользователем", "Взаимодействие информационных серверов и потребителей информации", "Функционирование СУБД и иного ПО"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-12", "source": "Семестр 2", "block": "Безопасность БД", "num": 12, "displayNum": "С2-Без #12", "q": "В чем заключается принцип открытости алгоритмов защиты БД", "options": ["Каждый член команды разработчиков может внести свои коррективы в защиту", "Алгоритмы должны быть открыты для каждого, но достаточно сложны чтобы понять", "Алгоритмы не должны быть секретными, для более эффективного развития"], "labels": ["A", "B", "C"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-13", "source": "Семестр 2", "block": "Безопасность БД", "num": 13, "displayNum": "С2-Без #13", "q": "Чтобы решить проблему снижения производительности БД нужно использовать", "options": ["Администрирование прав доступа", "Своевременное удаление резервных копий", "Масштабирование БД", "Создание резервных копий"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-14", "source": "Семестр 2", "block": "Безопасность БД", "num": 14, "displayNum": "С2-Без #14", "q": "Чтобы решить проблему несанкционированного доступа к данным необходимо использовать", "options": ["Масштабирование БД", "Создание резервных копий", "Администрирование прав доступа", "Репликацию данных"], "labels": ["A", "B", "C", "D"], "correct": 2, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-15", "source": "Семестр 2", "block": "Безопасность БД", "num": 15, "displayNum": "С2-Без #15", "q": "Чтобы решить проблему потери данных нужно использовать", "options": ["Репликацию данных", "Создание резервных копий", "Шифрование критических данных", "Протоколирование событий"], "labels": ["A", "B", "C", "D"], "correct": 1, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-16", "source": "Семестр 2", "block": "Безопасность БД", "num": 16, "displayNum": "С2-Без #16", "q": "Аутентификация это", "options": ["это проверка прав доступа пользователя к определенным ресурсам системы", "это процесс создания нового пользователя в системе", "это процесс проверки подлинности пользователя на основе его пароля", "это процесс проверки подлинности пользователя"], "labels": ["A", "B", "C", "D"], "correct": 3, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-17", "source": "Семестр 2", "block": "Безопасность БД", "num": 17, "displayNum": "С2-Без #17", "q": "Авторизация это", "options": ["Процедура предоставления пользователю определенных ресурсов и прав на их использование", "Процедура проверки подлинности пользователя на основе его идентификационных данных (например, имени пользователя и пароля) или других характеристик (например, биометрических данных)", "Процедура проверки прав доступа пользователя к определенным ресурсам системы"], "labels": ["A", "B", "C"], "correct": 0, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-18", "source": "Семестр 2", "block": "Безопасность БД", "num": 18, "displayNum": "С2-Без #18", "q": "Шифрование это", "options": ["процесс преобразования данных таким образом, чтобы они стали непригодны для прочтения", "процесс преобразования данных, после чего эти данные не могут быть восстановлены к исходному виду", "процесс преобразования информации таким образом, чтобы она стала неуязвимой для атак", "процесс защиты информации от несанкционированного доступа путем преобразования ее в форму, которую можно прочитать без специального ключа"], "labels": ["A", "B", "C", "D"], "correct": 0, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-sec-19", "source": "Семестр 2", "block": "Безопасность БД", "num": 19, "displayNum": "С2-Без #19", "q": "Репликация это", "options": ["Набор технологий копирования и распространения данных и объектов между базами данных и последующей синхронизации", "Набор технологий копирования данных из основной базы данных во вторичную базу данных и наоборот", "Набор технологий копирования данных только из основной базы данных во вторичную базу данных"], "labels": ["A", "B", "C"], "correct": 0, "note": "Пакет 2 → блок безопасности БД."}, {"id": "s2-backup-1", "source": "Семестр 2", "block": "Backup / Restore", "num": 1, "displayNum": "С2-BR #1", "q": "Назначение резервного копирования баз данных", "options": ["Предотвращение утраты информации при авариях", "Обеспечение непрерывности работы системы при технических сбоях", "Гарантирование доступности важных данных в случае или злонамеренных действий", "Защита данных от потери из-за различных событий"], "labels": ["1", "2", "3", "4"], "correct": 3, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-2", "source": "Семестр 2", "block": "Backup / Restore", "num": 2, "displayNum": "С2-BR #2", "q": "О каком типе резервной копии идет речь – в нее включаются все объекты, системные таблицы и данные, а также фрагменты журналов транзакций, соответствующие времени архивации.", "options": ["Разностная", "Полная", "Копия журнала транзакций", "Частичная"], "labels": ["1", "2", "3", "4"], "correct": 1, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-3", "source": "Семестр 2", "block": "Backup / Restore", "num": 3, "displayNum": "С2-BR #3", "q": "О каком типе резервной копии идет речь - предназначена для архивации данных, которые изменились со времени последнего резервного копирования.", "options": ["Разностная", "Полная", "Копия журнала транзакций", "Частичная"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-4", "source": "Семестр 2", "block": "Backup / Restore", "num": 4, "displayNum": "С2-BR #4", "q": "О каком типе резервной копии идет речь – в нее попадают все записи, резервная копия которых еще не была создана", "options": ["Разностная", "Полная", "Копия журнала транзакций", "Копия заключительного фрагмента журнала"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-5", "source": "Семестр 2", "block": "Backup / Restore", "num": 5, "displayNum": "С2-BR #5", "q": "Какие ограничения применяются для сжатия резервных копий", "options": ["В наборе носителей не допускается одновременное существование сжатых и несжатых резервных копий", "Резервные копии сжатыми носителями не могут одновременно храниться с несжатыми", "Для сжатых резервных копий запрещено использование несовместимых форматов сжатия", "Нет правильного ответа"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-6", "source": "Семестр 2", "block": "Backup / Restore", "num": 6, "displayNum": "С2-BR #6", "q": "Какие параметры включает SQL Server для обеспечения целостности резервных копий", "options": ["MIRROR TO", "MIRROR WITH", "SYNC WITH", "TO CHECKSUM"], "labels": ["1", "2", "3", "4"], "correct": 3, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-7", "source": "Семестр 2", "block": "Backup / Restore", "num": 7, "displayNum": "С2-BR #7", "q": "Какая фаза входит в Восстановление базы данных SQL Server", "options": ["Применение журнала транзакций", "Загрузка резервной копии", "Стадия повтора", "Стадия отмены"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-8", "source": "Семестр 2", "block": "Backup / Restore", "num": 8, "displayNum": "С2-BR #8", "q": "Какова роль инициализации экземпляра файла в восстановлении базы данных SQL Server?", "options": ["Она проверяет параметры доступа к файлу", "Она ускоряет процесс восстановления за счет оптимизации записи данных", "Она ускоряет регистрацию файла в системе", "Она проверяет начальные настройки файла БД"], "labels": ["1", "2", "3", "4"], "correct": 1, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-9", "source": "Семестр 2", "block": "Backup / Restore", "num": 9, "displayNum": "С2-BR #9", "q": "Если необходимо восстановить дополнительные резервные копии, можно предотвратить завершение восстановления, указав параметр __.", "options": ["WITH NORECOVERY", "WITH STANDBY", "WITH REPLACE", "WITH MOVE"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-10", "source": "Семестр 2", "block": "Backup / Restore", "num": 10, "displayNum": "С2-BR #10", "q": "Если необходимо выполнить операцию восстановления, а резервной копии заключительного фрагмента журнала нет, необходимо указать параметр __", "options": ["WITH NORECOVERY", "WITH STANDBY", "WITH REPLACE", "WITH MOVE"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-11", "source": "Семестр 2", "block": "Backup / Restore", "num": 11, "displayNum": "С2-BR #11", "q": "Опция __ обычно используется для поддержки сценариев доставки журналов.", "options": ["MOVE", "REPLACE", "STANDBY", "NORECOVERY"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-12", "source": "Семестр 2", "block": "Backup / Restore", "num": 12, "displayNum": "С2-BR #12", "q": "Что делать если случайно выполнить резервное копирование с помощью параметра WITH RECOVERY?", "options": ["Необходимо перезапустить всю последовательность восстановления", "Не перезаписывать существующие резервные копии", "Использовать новое название для резервной копии", "Проверить наличие резервных копий перед удалением"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-13", "source": "Семестр 2", "block": "Backup / Restore", "num": 13, "displayNum": "С2-BR #13", "q": "Любой перерыв в цепочке журналов транзакций вызовет ошибку и потребует перезапуска восстановления с самого начала. Верно ли утверждение?", "options": ["Да", "Нет"], "labels": ["1", "2"], "correct": 0, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-backup-14", "source": "Семестр 2", "block": "Backup / Restore", "num": 14, "displayNum": "С2-BR #14", "q": "Команда для восстановления дифференциальной резервной копии идентична восстановлению журнала транзакций базы данных. Верно ли утверждение?", "options": ["Да", "Нет"], "labels": ["1", "2"], "correct": 1, "note": "Пакет 2 → блок резервного копирования и восстановления."}, {"id": "s2-auth-1", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 1, "displayNum": "С2-Auth #1", "q": "Что не относится к основным этапам процедуры идентификации", "options": ["предоставление и проверка идентификатора", "Регистрация", "Конечная аутентификация", "присвоение уникального идентификатора"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-2", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 2, "displayNum": "С2-Auth #2", "q": "В чем основная суть процесса аутентификации", "options": ["Аутентификация проверяет подлинность идентификатора", "Проверка подлинности пользователей", "Установление и подтверждение идентичности пользователей", "Процесс проверки подлинности пользователей с использованием логина и пароля"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-3", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 3, "displayNum": "С2-Auth #3", "q": "Что такое авторизация", "options": ["Предоставление пользователем его логина и пароля", "Предоставление полномочий пользователю", "Проверка полномочий пользователя"], "labels": ["1", "2", "3"], "correct": 1, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-4", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 4, "displayNum": "С2-Auth #4", "q": "Как связана процедура аутентификации с авторизацией в информационных системах", "options": ["Аутентификация обеспечивает основу для предоставления полномочий при авторизации", "Авторизация проверяет личность, аутентификация устанавливает разрешения для доступа к данным", "Аутентификация предшествует идентификации и подтверждает авторизацию пользователя", "Успешная авторизация не всегда означает успешную аутентификацию"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-5", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 5, "displayNum": "С2-Auth #5", "q": "От чего зависит надежность всей системы безопасности, построенной на контроле доступа", "options": ["От идентификации", "От авторизации", "От аутентификации", "Нет правильного ответа"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-6", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 6, "displayNum": "С2-Auth #6", "q": "Какую задачу решает аутентификация", "options": ["Мониторинг и обнаружение аномальных активностей в системе", "Определение и блокировка несанкционированных запросов к конфиденциальным данным", "Пресечение попыток отрицания субъектами совершения ими каких-либо действий"], "labels": ["1", "2", "3"], "correct": 1, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-7", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 7, "displayNum": "С2-Auth #7", "q": "Как условно обозначаются факторы, которые используются в процессе аутентификации пользователя", "options": ["Я не являюсь", "Я знаю", "Я понимаю"], "labels": ["1", "2", "3"], "correct": 1, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-8", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 8, "displayNum": "С2-Auth #8", "q": "Что из перечисленного является примером двухфакторной аутентификации", "options": ["Отпечаток пальца + логин", "ПИН-код и капча", "Сочетание электронного ключа и пароля", "Капча и пароль"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-9", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 9, "displayNum": "С2-Auth #9", "q": "Какие уязвимости могут быть связаны с системой аутентификации", "options": ["Сетевые угрозы, внешние атаки и слабые точки в защите данных", "Утечка конфиденциальной информации, несанкционированный доступ и уязвимости в ПО", "Внутренний доступ, злонамеренные действия сотрудников и проблемы в реализации*", "Нарушение политики безопасности, недостаточное обучение персонала и сетевые угрозы"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-10", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 10, "displayNum": "С2-Auth #10", "q": "На каких уровнях может происходить аутентификация пользователя ан примере СУБД", "options": ["На уровне СУБД, на уровне ОС, на уровне других внешних систем аутентификации", "На уровне сетевых протоколов, на уровне физического доступа, на уровне приложений СУБД", "На уровне шифрования данных, на уровне аппаратных устройств, на уровне ОС", "На уровне СУБД, на уровне ОС, на уровне API-интеграции"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-11", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 11, "displayNum": "С2-Auth #11", "q": "Какое утверждения про ролевую модель управления верно", "options": ["одно разрешение не может принадлежать нескольким ролям", "одна роль может быть связана с разными уровнями доступа", "один субъект может иметь несколько ролей", "одна роль не может иметь несколько разрешений"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-12", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 12, "displayNum": "С2-Auth #12", "q": "О каком типе ролей, которые поддерживает SQL Server, идет речь: роли, которые автоматически получают необходимые разрешения для выполнения конкретных зада управления на уровне сервера", "options": ["Определяемые пользователем", "Определяемые админом", "Фиксированные (встроенные)", "Системные"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-13", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 13, "displayNum": "С2-Auth #13", "q": "О какой встроенной роли SQL Server уровня сервера, идет речь: эта роль сервера позволяет завершать процессы, работающие на экземпляре SQL Server", "options": ["Sysadmin", "Processadmin", "Securityadmin", "Serveradmin"], "labels": ["1", "2", "3", "4"], "correct": 1, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-14", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 14, "displayNum": "С2-Auth #14", "q": "О какой встроенной роли SQL Server уровня сервера, идет речь: эта роль сервера дает возможность выполнять любые действия на сервере", "options": ["Sysadmin", "Setupadmin", "Processadmin", "Securityadmin"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-15", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 15, "displayNum": "С2-Auth #15", "q": "О какой встроенной роли SQL Server уровня сервера, идет речь: эта роль может управлять логинами, их правами и свойствами, а также может предоставлять, запрещать и отменять разрешения на уровне базы данных", "options": ["Sysadmin", "Setupadmin", "Processadmin", "Securityadmin"], "labels": ["1", "2", "3", "4"], "correct": 3, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-16", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 16, "displayNum": "С2-Auth #16", "q": "О какой встроенной роли SQL Server уровня сервера, идет речь: эта роль позволяет создавать, изменять, удалять и восстанавливать любые базы данных", "options": ["Bulkadmin", "Diskadmin", "dbadmin", "Dbctreator"], "labels": ["1", "2", "3", "4"], "correct": 3, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-17", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 17, "displayNum": "С2-Auth #17", "q": "Как сопоставление имени входа и пользователя базы данных упрощает управление доступом", "options": ["Позволяет централизованно управлять доступом и аудитом в SQL Server", "Обеспечивает точное соответствие и контроль разрешений на уровне базы данных", "упрощает назначение прав на уровне пользователя без дублирования учетных данных", "Обеспечивает более гибкое и точное управление правами доступа для конкретных пользователей"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-18", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 18, "displayNum": "С2-Auth #18", "q": "О какой встроенной роли SQL Server уровня базы данных, идет речь: эта роль позволяет добавлять, удалять или изменять данные во всех таблицах", "options": ["db_owner", "db_backupoperator", "db_ddladmin", "db_datawtiter"], "labels": ["1", "2", "3", "4"], "correct": 3, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-19", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 19, "displayNum": "С2-Auth #19", "q": "О какой встроенной роли SQL Server уровня базы данных, идет речь: эта роль позволяет добавлять или удалять права удаленного доступа к БД", "options": ["db_owner", "db_securityadmin", "db_accessadmin", "db_backupoperator"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-20", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 20, "displayNum": "С2-Auth #20", "q": "О какой встроенной роли SQL Server уровня базы данных, идет речь: эта роль дает право выполнять все действия по настройке и обслуживанию базы данных, а также удалять БД", "options": ["db_owner", "db_securityadmin", "db_accessadmin", "db_backupoperator"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-21", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 21, "displayNum": "С2-Auth #21", "q": "О какой встроенной роли SQL Server уровня базы данных, идет речь: обладатели этой роли не могут считывать данные из таблиц базы данных", "options": ["db_datareader", "db_denydatawriter", "db_denydatareader", "pablic"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-22", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 22, "displayNum": "С2-Auth #22", "q": "О какой встроенной роли SQL Server уровня базы данных, идет речь: обладатели этой роли не могут добавлять, изменять или удалять данные в таблицах БД", "options": ["db_datareader", "db_denydatawriter", "db_denydatareader", "public"], "labels": ["1", "2", "3", "4"], "correct": 1, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-23", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 23, "displayNum": "С2-Auth #23", "q": "Участником какой предопределенной роли сервера, имя входа SA является", "options": ["serveradmin", "sysadmin", "db_owner", "securityadmin"], "labels": ["1", "2", "3", "4"], "correct": 1, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-24", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 24, "displayNum": "С2-Auth #24", "q": "Какое значение имеют роли \"public\" на уровне сервера и базы данных", "options": ["Они обеспечивают базовые разрешения и наследуются всеми пользователями по умолчанию", "Они дают доступ ко всем общедоступным объектам", "Роли \"public\" могут быть использована для организации общего доступа к определенным объектам", "Они обеспечивают базовые разрешения и не наследуются пользователями"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-25", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 25, "displayNum": "С2-Auth #25", "q": "Каким образом активируются роли приложений в SQL Server", "options": ["Через систему управления ролями без указания пароля и проверки подлинности", "Автоматически при подключении к базе данных без необходимости активации", "Активация происходит с помощью определённой процедуры (команды)", "Через учетную запись администратора"], "labels": ["1", "2", "3", "4"], "correct": 2, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-26", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 26, "displayNum": "С2-Auth #26", "q": "Какие методы используются для управления доступом к защищаемым объектам в SQL Server", "options": ["Предоставление разрешений, добавление к ролям", "Автоматическое наследование без возможности переопределения", "Отправка запроса на администраторский доступ через электронную почту", "Распределение доступа только через имена входа без участия ролей"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-27", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 27, "displayNum": "С2-Auth #27", "q": "Какая общая структура оператора GRANT верна", "options": ["GRANT <permissions> ON <securables> TO <principals>", "GRANT <permissions> FROM <principals> TO <securables>", "GRANT <securables> ON <permissions> TO <principals>", "GRANT <permissions> TO <securables> FROM <principals>"], "labels": ["1", "2", "3", "4"], "correct": 0, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}, {"id": "s2-auth-28", "source": "Семестр 2", "block": "Аутентификация / Авторизация / Роли", "num": 28, "displayNum": "С2-Auth #28", "q": "Какая общая структура оператора DENY верна", "options": ["DENY <permissions> FROM <principals> TO <securables>", "DENY <securables> ON <permissions> TO <principals>", "DENY <permissions> TO <securables> FROM <principals>", "DENY <permissions> ON <securables> TO <principals>"], "labels": ["1", "2", "3", "4"], "correct": 3, "note": "Пакет 2 → блок аутентификации, авторизации и ролей SQL Server."}];
-const STORAGE_KEY = "pm11_db_prep_v1";
+const DB = {"pools": {"mdk0101_3": {"label": "МДК 01.01 (3 курс)", "items": [{"q": "Каким компонентом GUI обычно отображают иерархическую информацию в виде дерева?", "opts": ["TableView", "ListView", "TreeView"], "a": 2}, {"q": "Как оперативно обновить данные во всём TreeView без перезагрузки интерфейса?", "opts": ["Использовать метод repaint", "Обновить данные в модели и вызвать update", "Очистить и заново заполнить TreeView"], "a": 1}, {"q": "Как добавить новый узел в виджет TreeView?", "opts": ["treeview.add_node()", "treeview.insert_node()", "treeview.append_node()"], "a": 1}, {"q": "Что представляет собой библиотека Pillow?", "opts": ["Инструмент для разработки игр", "Библиотека для обработки изображений в Python", "Фреймворк для создания веб-приложений"], "a": 1}, {"q": "Какие форматы изображений поддерживает Pillow?", "opts": ["Только JPEG", "Только PNG", "Множество форматов: JPEG, PNG, BMP, GIF и др."], "a": 2}, {"q": "Как повернуть изображение на 90° против часовой стрелки в Pillow?", "opts": ["rotate(90)", "flip(90)", "rotate(270)"], "a": 0}, {"q": "Как наложить рамку вокруг изображения в Pillow?", "opts": ["addframe()", "border()", "ImageOps.expand()"], "a": 2}, {"q": "Для добавления записи в существующую таблицу используется:", "opts": ["cur.execute('INSERT INTO table VALUES 1')", "cur.execute('INSERT VALUES 1 INTO table')", "cur.execute('INSERT 1 INTO TABLE')"], "a": 0}, {"q": "Выберите верное утверждение о работе с SQLite в Python:", "opts": ["SQLite не блокирует базу при записи", "Для работы с БД нужно создать объект-курсор для выполнения SQL-запросов", "SQLite не требует импорта модуля"], "a": 1}, {"q": "Каково ограничение размера базы данных SQLite?", "opts": ["281 терабайт", "256 терабайт", "2 гигабайта", "64 мегабайта"], "a": 0}, {"q": "Сколько основных категорий (типов) команд выделяют в SQL?", "opts": ["2", "4", "3", "5"], "a": 3}, {"q": "Как расшифровывается аббревиатура CRUD?", "opts": ["Разбиение, связь, обновление, удаление", "Создание, реализация, урбанизация, деградация", "Создание, чтение, модификация (обновление), удаление", "Разбиение, чтение, модификация, связь"], "a": 2}, {"q": "Таблицы в SQLAlchemy представлены в виде:", "opts": ["Экземпляров класса Table", "Экземпляров класса SQLA", "Объектов класса SQLAlchemy", "Объектов класса OTable"], "a": 0}, {"q": "Что представляют собой паттерны проектирования?", "opts": ["Шаблоны решения часто встречающихся проблем", "Математические уравнения", "Фрагменты кода без структуры", "Текстовые файлы"], "a": 0}, {"q": "Какие основные типы паттернов проектирования существуют?", "opts": ["Порождающие, структурные и поведенческие", "Статические, динамические и абстрактные", "Первичные, вторичные и третичные", "Простые, сложные и средние"], "a": 0}, {"q": "Какой из перечисленных паттернов является порождающим?", "opts": ["Стратегия", "Фасад", "Фабричный метод", "Декоратор"], "a": 2}, {"q": "Какой паттерн используют для управления доступом к объекту?", "opts": ["Строитель", "Адаптер", "Заместитель (Proxy)", "Стратегия"], "a": 2}, {"q": "Какой паттерн используют для динамического добавления функционала к объектам?", "opts": ["Фасад", "Декоратор", "Прокси", "  абричный метод"], "a": 1}, {"q": "Для чего применяется паттерн «Цепочка обязанностей»?", "opts": ["Для динамического изменения алгоритма", "Для ограничения создания экземпляров одним объектом", "Для поочерёдной передачи запроса по цепочке обработчиков", "Для создания объектов без указания их классов"], "a": 2}, {"q": "Что верно для отображения анимации спирали в matplotlib?", "opts": ["X = sin(2*pi*(x-0.01*i))", "from matplotlib.animation import Spiral", "X = t*sin(t); Y = t*cos(t)", "X = numpy.zipmath(...)"], "a": 2}, {"q": "Какая функция создаёт фигуру (базу) в matplotlib?", "opts": [".plot()", ".figure()", ".show()", ".createPlot()"], "a": 1}, {"q": "Каким методом добавляют объект на сцену в manim?", "opts": [".add()", ".append()", ".join()", ".sup()"], "a": 0}, {"q": "Как создать вектор на графике в manim?", "opts": ["Рисовать точку, линию и стрелку вручную", "Создать точку начала и линию-стрелку", "Использовать встроенный класс (Vector/Arrow)", "Вручную отрисовать каждую линию"], "a": 2}, {"q": "Какой оператор используется для возведения в степень в Python?", "opts": ["^", "**", "//", "%%"], "a": 1}, {"q": "Как получить длину списка в Python?", "opts": ["length(list)", "len(list)", "list.length()", "list.size"], "a": 1}, {"q": "Как правильно записать условный оператор if в Python?", "opts": ["if (x > 0) {}", "if x > 0:", "if x > 0 then", "if: x > 0"], "a": 1}, {"q": "Как досрочно выйти из цикла?", "opts": ["stop", "break", "exit", "return"], "a": 1}, {"q": "Какой оператор используется для обработки исключений в Python?", "opts": ["catch", "try-except", "error", "rescue"], "a": 1}, {"q": "Как объявить функцию в Python?", "opts": ["function my_func()", "def my_func():", "func my_func()", "void my_func()"], "a": 1}, {"q": "Какой параметр функции принимает произвольное число позиционных аргументов?", "opts": ["*param", "*args", "**kwargs", "&args"], "a": 1}, {"q": "Что вернёт range(5)?", "opts": ["0,1,2,3,4,5", "последовательность 0,1,2,3,4", "1,2,3,4,5", "кортеж (0,1,2,3,4)"], "a": 1}, {"q": "Какой тип данных является изменяемым (mutable)?", "opts": ["tuple", "list", "str", "int"], "a": 1}, {"q": "Как добавить элемент в словарь?", "opts": ["dict.add(key, value)", "dict[key] = value", "dict.insert(key, value)", "dict.append(key, value)"], "a": 1}, {"q": "Какой метод вызывается при инициализации объекта?", "opts": ["__init__", "init", "new", "create"], "a": 0}, {"q": "Что такое наследование?", "opts": ["Создание копии класса", "Использование свойств родительского класса", "Изменение существующего класса", "Удаление методов класса"], "a": 1}, {"q": "Как открыть файл для чтения?", "opts": ["open('file.txt', 'w')", "open('file.txt', 'r')", "open('file.txt', 'a')", "open('file.txt', 'x')"], "a": 1}, {"q": "Какой модуль используется для работы с датой и временем?", "opts": ["time", "datetime", "calendar", "date"], "a": 1}]}, "mdk0101_4": {"label": "МДК 01.01 (4 курс)", "items": [{"q": "Что НЕ является параметром тега BODY?", "opts": ["HREF", "BGCOLOR", "BACKGROUND", "TEXT"], "a": 0}, {"q": "Какой параметр НЕ является параметром тега FONT?", "opts": ["SIZE", "COLOR", "FACE", "MIDDLE"], "a": 3}, {"q": "Тег перевода строки:", "opts": ["BR", "TT", "A", "B"], "a": 0}, {"q": "Какой тег НЕ выполняет форматирование текста?", "opts": ["B", "TOP", "I", "BIG"], "a": 1}, {"q": "Какой тег НЕ относится к организации списка?", "opts": ["UL", "TYPE", "OL", "MAP"], "a": 3}, {"q": "Тег встраивания изображения:", "opts": ["TABLE", "ALIGN", "IMG", "ALT"], "a": 2}, {"q": "Какое значение НЕ относится к параметру выравнивания ALIGN?", "opts": ["JUSTIFY", "RIGHT", "CENTER", "BOTTOM"], "a": 3}, {"q": "Какое значение НЕ относится к параметру выравнивания VALIGN?", "opts": ["MIDDLE", "ROWS", "TOP", "BOTTOM"], "a": 1}, {"q": "Тег организации заголовка таблицы:", "opts": ["CAPTION", "CELLPADDING", "COLSPAN", "TABLE"], "a": 0}, {"q": "Атрибут объединения нескольких строк в таблице:", "opts": ["BORDER", "COLSPAN", "AREA", "ROWSPAN"], "a": 3}, {"q": "Атрибут объединения нескольких столбцов в таблице:", "opts": ["TABLE", "COLSPAN", "ROWSPAN", "CAPTION"], "a": 1}, {"q": "Параметр тега TABLE, определяющий пространство между ячейками:", "opts": ["CELLSPACING", "CELLPADDING", "CELLCOLS", "CELLROWS"], "a": 0}, {"q": "Параметр тега TABLE, определяющий пространство между содержимым ячейки и её границами:", "opts": ["CELLPADDING", "CELLROWS", "CELLSPACING", "CELLCOLS"], "a": 0}, {"q": "Параметр тега BODY, определяющий фоновую картинку:", "opts": ["BGCOLOR", "LINK", "TEXT", "BACKGROUND"], "a": 3}, {"q": "HTML — это:", "opts": ["гиперязык разметки текста", "язык разметки гипертекста", "язык программирования", "язык племени Майя"], "a": 1}, {"q": "Выберите четвёрку правильно написанных параметров выравнивания:", "opts": ["justify, centre, right, left", "center, left, riht, justify", "right, centre, justify, left", "left, center, justify, right"], "a": 3}, {"q": "Отсутствие параметра align в теге заголовка/абзаца даёт выравнивание по:", "opts": ["ширине", "левому краю", "правому краю", "центру"], "a": 1}, {"q": "К какому тегу относятся параметры face, color и size?", "opts": ["<big>", "<form>", "<font>", "<small>"], "a": 2}, {"q": "Каким тегом можно сделать текст жирным?", "opts": ["<b>", "<i>", "<big>", "<h2>"], "a": 0}, {"q": "Какой тег определяет поле для ввода пароля?", "opts": ["<input password>", "<input type='password'>", "<password>", "<hide>"], "a": 1}, {"q": "Как сделать кнопку отправки формы?", "opts": ["<input type='reset'>", "<input type='button'>", "<button>", "<input type='submit'>"], "a": 3}, {"q": "Создание бегущей строки:", "opts": ["<MARKINTON>", "<MAP>", "<MARQUEE>", "нет правильного ответа"], "a": 2}, {"q": "Создание таблицы:", "opts": ["<CAPTION>", "<TH>", "<IMG>", "<TABLE>"], "a": 3}, {"q": "Создание строки в таблице:", "opts": ["<TR>", "<TH>", "<TD>", "<BR>"], "a": 0}, {"q": "Создание ячейки в таблице:", "opts": ["<TR>", "<TH>", "<TD>", "<BR>"], "a": 2}, {"q": "Тег-контейнер — это…", "opts": ["тег, внутри которого обязательно параметры", "тег, внутри которого необязательно параметры", "тег, требующий обязательного закрывающего тега", "тег, не требующий закрывающего тега"], "a": 2}, {"q": "Браузер является:", "opts": ["программой для просмотра Web-страниц", "программой для работы с файловыми архивами", "антивирусной программой", "сервером Интернета"], "a": 0}, {"q": "Функции, выполняемые HTML-формами:", "opts": ["авторизация", "пользовательский профиль", "проведение исследований", "все ответы верны"], "a": 3}, {"q": "Какой параметр тега пользовательских форм является обязательным?", "opts": ["ACTION", "METHOD", "NAME", "ENCTYPE"], "a": 0}, {"q": "Путь к программе-обработчику может быть:", "opts": ["относительный", "абсолютный", "частичный и абсолютный", "относительный и абсолютный"], "a": 3}, {"q": "Какой параметр определяет способ (тип) передачи данных формы?", "opts": ["ACTION", "METHOD", "NAME", "ENCTYPE"], "a": 1}, {"q": "При каком методе значения формы пересылаются в составе адреса запроса?", "opts": ["POST", "GET", "POST, GET", "нет правильного ответа"], "a": 1}, {"q": "Горизонтальная линия 50% ширины, 2px, нерельефная, синяя:", "opts": ["<hr size=2 width=50% color=blue>", "<hr size=50% width=2 color=blue noshade>", "<hr width=50% color=blue>", "<hr size=2 width=50% color=blue noshade>"], "a": 3}, {"q": "Как выглядят границы при <TABLE BORDER FRAME=HSIDES>?", "opts": ["границы со всех четырёх сторон", "только левая и правая", "только нижняя и верхняя", "только верхняя"], "a": 2}]}, "mdk0102": {"label": "МДК 01.02 — тестирование", "items": [{"q": "Что такое модульное тестирование?", "opts": ["Тестирование всей системы целиком", "Тестирование отдельных компонентов", "Тестирование интерфейса", "Тестирование производительности"], "a": 1}, {"q": "Какова основная цель тестирования ПО?", "opts": ["Увеличение стоимости продукта", "Выявление дефектов и обеспечение качества", "Ускорение разработки", "Упрощение интерфейса"], "a": 1}, {"q": "В чём разница между функциональным и нефункциональным тестированием?", "opts": ["Функциональное проверяет производительность, нефункциональное — функциональность", "Функциональное проверяет функциональность, нефункциональное — характеристики", "Разницы нет", "Функциональное — вручную, нефункциональное — автоматически"], "a": 1}, {"q": "Что такое юнит-тест?", "opts": ["Тестирование всей системы", "Тестирование отдельных функций или методов", "Тестирование интерфейса", "Тестирование производительности"], "a": 1}, {"q": "Какие основные типы тестирования существуют?", "opts": ["Модульное, интеграционное, системное", "Ручное, автоматизированное", "Функциональное, нефункциональное", "Все вышеперечисленное"], "a": 3}, {"q": "Что такое интеграционное тестирование?", "opts": ["Тестирование отдельных модулей", "Тестирование взаимодействия между модулями", "Тестирование производительности", "Тестирование интерфейса"], "a": 1}, {"q": "Какова цель регрессионного тестирования?", "opts": ["Проверка новых функций", "Убедиться, что изменения не нарушили существующий функционал", "Проверка производительности", "Тестирование безопасности"], "a": 1}, {"q": "Что такое тестирование производительности?", "opts": ["Проверка правильности функций", "Проверка поведения системы под нагрузкой", "Проверка удобства интерфейса", "Проверка совместимости"], "a": 1}, {"q": "Каковы основные этапы процесса тестирования?", "opts": ["Планирование, проектирование, выполнение, оценка результатов", "Разработка, тестирование, внедрение", "Анализ, проектирование, реализация", "Все вышеперечисленное"], "a": 0}, {"q": "Что такое тестовый план?", "opts": ["Документ, описывающий подход к тестированию", "Документ с тестовыми случаями", "Документ о найденных дефектах", "Документ о требованиях"], "a": 0}, {"q": "Что такое тестовый случай?", "opts": ["Набор условий для проверки функциональности", "Документ о дефектах", "План тестирования", "Отчёт о тестировании"], "a": 0}, {"q": "Каковы критерии успешного тестирования?", "opts": ["Наличие критических дефектов", "Выполнение всех требований", "Полное отсутствие любых дефектов", "Все вышеперечисленное"], "a": 1}, {"q": "Что такое тестовая документация?", "opts": ["Документы, описывающие процесс тестирования", "Документы о требованиях", "Документы об архитектуре", "Документы об ошибках"], "a": 0}, {"q": "Каковы основные принципы тестирования?", "opts": ["Раннее и непрерывное тестирование", "Тестирование только в конце разработки", "Тестирование только вручную", "Все вышеперечисленное"], "a": 0}, {"q": "Что такое автоматизация тестирования?", "opts": ["Использование инструментов для выполнения тестов", "Тестирование вручную", "Тестирование только при внедрении", "Тестирование только при разработке"], "a": 0}, {"q": "Какие инструменты автоматизации тестирования вы знаете?", "opts": ["Selenium, JUnit, TestNG", "Photoshop, Illustrator", "Word, Excel", "Notepad, Paint"], "a": 0}, {"q": "В чём разница между ручным и автоматизированным тестированием?", "opts": ["Ручное — вручную, автоматизированное — с помощью программ", "Ручное быстрее автоматизированного", "Автоматизированное не требует планирования", "Разницы нет"], "a": 0}, {"q": "Что такое тестирование безопасности?", "opts": ["Проверка удобства интерфейса", "Выявление уязвимостей в системе", "Тестирование производительности", "Тестирование совместимости"], "a": 1}, {"q": "Какой метод тестирования использует «чёрный ящик»?", "opts": ["Тестирование на основе требований", "Тестирование кода", "Тестирование безопасности", "Нагрузочное тестирование"], "a": 0}, {"q": "Что такое тестирование совместимости?", "opts": ["Проверка работы на разных платформах", "Проверка производительности", "Проверка безопасности", "Проверка удобства интерфейса"], "a": 0}, {"q": "Что такое тестирование на основе рисков?", "opts": ["Тестирование наиболее критических областей", "Тестирование без планирования", "Тестирование только вручную", "Тестирование на случайных данных"], "a": 0}, {"q": "Какой тип тестирования проверяет пользовательский интерфейс?", "opts": ["Модульное", "Функциональное", "Нагрузочное", "Тестирование безопасности"], "a": 1}, {"q": "Что такое «проверка» (верификация) в тестировании?", "opts": ["Процесс выполнения тестов", "Процесс анализа требований", "Процесс оценки и проверки результатов", "Процесс документирования тестов"], "a": 2}, {"q": "Какой тип тестирования используют для проверки производительности?", "opts": ["Функциональное", "Нагрузочное", "Безопасности", "Интеграционное"], "a": 1}, {"q": "Что такое «дебаггинг»?", "opts": ["Процесс исправления ошибок в коде", "Тестирование производительности", "Документирование тестов", "Анализ требований"], "a": 0}, {"q": "Что такое параллельное тестирование?", "opts": ["Тестирование разных версий системы одновременно", "Тестирование одной версии на разных платформах", "Тестирование с разными конфигурациями", "Тестирование безопасности и производительности"], "a": 0}, {"q": "Какой тип тестирования обеспечивает соответствие системы требованиям?", "opts": ["Функциональное", "Нагрузочное", "Безопасности", "Интеграционное"], "a": 0}, {"q": "Что такое «тестовые данные»?", "opts": ["Данные, используемые для выполнения тестов", "Данные, собранные после тестирования", "Данные без отношения к тестированию", "Данные для анализа требований"], "a": 0}, {"q": "Какой тип тестирования проверяет совместимость с разными браузерами?", "opts": ["Функциональное", "Производительности", "Тестирование совместимости", "Интеграционное"], "a": 2}, {"q": "Что такое тестирование на основе тре  ований?", "opts": ["Тестирование по функциональным и нефункциональным требованиям", "На случайных данных", "Только вручную", "Без планирования"], "a": 0}, {"q": "Что такое проверка пользовательского интерфейса?", "opts": ["Проверка удобства интерфейса и его функциональности", "Проверка производительности", "Проверка безопасности", "Проверка совместимости"], "a": 0}, {"q": "Какой метод тестирования проверяет внутреннюю логику кода?", "opts": ["Тестирование чёрного ящика", "Тестирование белого ящика", "Функциональное", "Нагрузочное"], "a": 1}, {"q": "Что такое интеграционное тестирование?", "opts": ["Тестирование отдельных модулей", "Тестирование взаимодействия между модулями", "Тестирование производительности", "Тестирование безопасности"], "a": 1}, {"q": "Какой тип тестирования проверяет работу системы под нагрузкой?", "opts": ["Функциональное", "Нагрузочное", "Совместимости", "Безопасности"], "a": 1}, {"q": "Что такое регрессионное тестирование?", "opts": ["Тестирование новых функций", "Тестирование после внесения изменений в код", "Тестирование безопасности", "Тестирование совместимости"], "a": 1}, {"q": "Какой тип тестирования оценивает удобство использования?", "opts": ["Функциональное", "Юзабилити-тестирование", "Нагрузочное", "Интеграционное"], "a": 1}, {"q": "Что такое тестирование на основе сценариев?", "opts": ["Тестирование по заранее определённым сценариям использования", "Случайное тестирование", "Только производительность", "Вручную без плана"], "a": 0}, {"q": "Что такое тестирование производительности?", "opts": ["Оценка скорости и стабильности под нагрузкой", "Проверка функциональности", "Тестирование безопасности", "Совместимость с браузерами"], "a": 0}, {"q": "Какой метод используется для проверки безопасности приложения?", "opts": ["Функциональное", "Тестирование на проникновение", "Нагрузочное", "Интеграционное"], "a": 1}, {"q": "Что такое пользовательское тестирование?", "opts": ["Тестирование разработчиками", "Тестирование конечными пользователями", "Только вручную", "На основе требований"], "a": 1}, {"q": "Какой тип тестирования проверяет взаимодействие между разными системами?", "opts": ["Интеграционное", "Функциональное", "Нагрузочное", "Регрессионное"], "a": 0}, {"q": "Что такое тестирование на основе данных?", "opts": ["Тестирование на данных из базы данных", "Вручную", "На случайных данных", "Только производительность"], "a": 0}, {"q": "Какой тип проверяет соответствие системы стандартам и спецификациям?", "opts": ["Функциональное", "Тестирование соответствия", "Производительности", "Интеграционное"], "a": 1}, {"q": "Что такое план тестирования?", "opts": ["Документ, описывающий подход к тестированию", "Процесс выполнения тестов", "Документ об ошибках", "Анализ требований"], "a": 0}, {"q": "Какой тип проверяет работу системы при высокой нагрузке?", "opts": ["Функциональное", "Нагрузочное", "Совместимости", "Регрессионное"], "a": 1}, {"q": "Что такое тестирование на основе требований? (повтор)", "opts": ["По функциональным и нефункциональным требованиям", "Случайным образом", "На случайных данных", "Только вручную"], "a": 0}, {"q": "Какой метод проверяет совместимость с разными устройствами и браузерами?", "opts": ["Функциональное", "Тестирование совместимости", "Нагрузочное", "Регрессионное"], "a": 1}, {"q": "Какой тип проверяет реакцию системы на неправильные/неожиданные данные?", "opts": ["Функциональное", "Тестирование на устойчивость", "Нагрузочное", "Интеграционное"], "a": 1}, {"q": "Какой из типов тестирования НЕ является функциональным?", "opts": ["Тестирование производительности", "Интеграционное", "Системное", "Регрессионное"], "a": 0}, {"q": "Какова основная цель smoke-теста?", "opts": ["Проверить все функции в деталях", "Убедиться, что основные функции работают после сборки", "Оценить производительность под нагрузкой", "Определить устойчивость к ошибкам"], "a": 1}]}, "mdk0103": {"label": "МДК 01.03 — мобильные приложения", "items": [{"q": "Что стало толчком к развитию приложений?", "opts": ["Интернет", "Платформы приложений", "Bluetooth", "SMS"], "a": 1}, {"q": "Сенсорные экраны стали популярны после:", "opts": ["1995", "2007", "2012", "2020"], "a": 1}, {"q": "Основной тренд устройств:", "opts": ["Уменьшение", "Увеличение мощности", "Отказ от экранов", "Без связи"], "a": 1}, {"q": "Android основан на:", "opts": ["Windows", "Linux", "macOS", "Unix"], "a": 1}, {"q": "iOS разработан компанией:", "opts": ["Google", "Microsoft", "Apple", "IBM"], "a": 2}, {"q": "Android более:", "opts": ["Закрытый", "Открытый", "Медленный", "Старый"], "a": 1}, {"q": "iOS отличается:", "opts": ["Гибкостью", "Закрытостью", "Бесплатностью", "Открытым кодом"], "a": 1}, {"q": "Основной язык Android:", "opts": ["Java", "Swift", "Python", "C#"], "a": 0}, {"q": "Основной язык iOS:", "opts": ["Java", "Swift", "PHP", "Kotlin"], "a": 1}, {"q": "Нативные приложения:", "opts": ["Работают в браузере", "Используют API устройства", "Медленные", "Только онлайн"], "a": 1}, {"q": "Кроссплатформенные приложения:", "opts": ["Для одной ОС", "Для нескольких ОС", "Только Android", "Только iOS"], "a": 1}, {"q": "Пример гибридного приложения:", "opts": ["React Native", "DOS", "BIOS", "Linux"], "a": 0}, {"q": "WebView используется для:", "opts": ["Игры", "Отображения веба", "Фото", "Камеры"], "a": 1}, {"q": "PhoneGap — это:", "opts": ["ОС", "Фреймворк", "Браузер", "Язык"], "a": 1}, {"q": "Нативные приложения быстрее:", "opts": ["Нет", "Да", "Иногда", "Никогда"], "a": 1}, {"q": "Веб-приложения проще:", "opts": ["Нет", "Да", "Сложнее", "Медленнее"], "a": 1}, {"q": "Кроссплатформенность экономит:", "opts": ["Память", "Время", "Интернет", "Заряд"], "a": 1}, {"q": "Java используется для:", "opts": ["iOS", "Android", "Windows", "BIOS"], "a": 1}, {"q": "Swift используется для:", "opts": ["Android", "iOS", "Linux", "DOS"], "a": 1}, {"q": "Kotlin — язык:", "opts": ["Android", "iOS", "Web", "DOS"], "a": 0}, {"q": "Objective-C:", "opts": ["Старый язык iOS", "Новый язык", "Web", "Linux"], "a": 0}, {"q": "JDK — это:", "opts": ["Комплект разработчика (компилятор и инструменты)", "ОС", "Браузер", "Игра"], "a": 0}, {"q": "Android Studio:", "opts": ["IDE", "ОС", "Браузер", "Игра"], "a": 0}, {"q": "SDK — это:", "opts": ["Набор инструментов разработки", "Язык", "ОС", "Драйвер"], "a": 0}, {"q": "Gradle используется для:", "opts": ["Сборки", "Дизайна", "Игры", "Видео"], "a": 0}, {"q": "Эмулятор нужен для:", "opts": ["Игры", "Тестирования", "Фото", "Камеры"], "a": 1}, {"q": "WebView — компонент:", "opts": ["UI", "ОС", "CPU", "RAM"], "a": 0}, {"q": "XML используется для:", "opts": ["Логики", "Интерфейса", "Видео", "Сети"], "a": 1}, {"q": "Activity — это:", "opts": ["Экран", "Файл", "База", "Сервер"], "a": 0}, {"q": "Fragment — это:", "opts": ["Часть UI", "ОС", "База", "Сервер"], "a": 0}, {"q": "Layout — это:", "opts": ["Разметка", "Код", "Видео", "Сеть"], "a": 0}, {"q": "Button — это:", "opts": ["Контейнер", "Элемент управления", "База", "Сервер"], "a": 1}, {"q": "ListView — это:", "opts": ["Список", "База", "Видео", "Сеть"], "a": 0}, {"q": "RecyclerView:", "opts": ["Оптимизированный список", "Видео", "База", "Сеть"], "a": 0}, {"q": "Adapter нужен для:", "opts": ["Связи данных с отображением", "Сети", "Видео", "Камеры"], "a": 0}, {"q": "Intent используется для:", "opts": ["Перехода между экранами", "Видео", "Базы", "Сети"], "a": 0}, {"q": "Новый проект создаётся через:", "opts": ["IDE", "BIOS", "DOS", "CMD"], "a": 0}, {"q": "UI можно менять через:", "opts": ["XML", "BIOS", "CMD", "DOS"], "a": 0}, {"q": "Обработка событий — это:", "opts": ["Реакция на действия пользователя", "Видео", "Фото", "Сеть"], "a": 0}, {"q": "Передача данных между экранами:", "opts": ["Intent", "RAM", "CPU", "BIOS"], "a": 0}, {"q": "Хранение данных:", "opts": ["SQLite", "BIOS", "GPU", "CPU"], "a": 0}, {"q": "Тестирование нужно для:", "opts": ["Поиска ошибок", "Дизайна", "Фото", "Видео"], "a": 0}, {"q": "Оптимизация — это:", "opts": ["Улучшение работы", "Удаление", "Сжатие", "Копирование"], "a": 0}]}, "sysprog": {"label": "Системное программирование", "items": [{"q": "Что такое системный вызов (system call)?", "opts": ["Обращение программы к ядру ОС за услугой", "Вызов функции из библиотеки пользователя", "Запуск программы по расписанию", "Команда командной строки"], "a": 0}, {"q": "Какой системный вызов создаёт новый процесс в Unix/Linux?", "opts": ["fork()", "malloc()", "printf()", "open()"], "a": 0}, {"q": "Что делает функция malloc()?", "opts": ["Выделяет память в куче (heap)", "Создаёт новый поток", "Открывает файл", "Завершает процесс"], "a": 0}, {"q": "Что такое процесс?", "opts": ["Выполняющаяся программа со своим адресным пространством", "Файл на диске", "Устройство ввода-вывода", "Тип данных"], "a": 0}, {"q": "Чем поток (thread) отличается от процесса?", "opts": ["Потоки одного процесса разделяют общее адресное пространство", "Поток не может выполнять код", "Поток всегда медленнее процесса", "Поток — это файл"], "a": 0}, {"q": "Что делает компилятор?", "opts": ["Переводит исходный код в машинный (объектный) код", "Выполняет код построчно во время работы", "Сжимает файлы", "Управляет памятью во время выполнения"], "a": 0}, {"q": "Какой язык традиционно используют для системного программирования?", "opts": ["C / C++", "HTML", "SQL", "CSS"], "a": 0}, {"q": "Что такое драйвер устройства?", "opts": ["Программа, управляющая работой аппаратного устройства", "Антивирус", "Веб-браузер", "Игра"], "a": 0}, {"q": "Что такое прерывание (interrupt)?", "opts": ["Сигнал, прерывающий выполнение для обработки события", "Ошибка компиляции", "Тип переменной", "Команда удаления файла"], "a": 0}, {"q": "Что делает системный вызов exec()?", "opts": ["Замещает образ процесса новой программой", "Удаляет процесс из памяти", "Создаёт копию файла", "Открывает сетевое соединение"], "a": 0}, {"q": "Что такое виртуальная память?", "opts": ["Механизм отображения логических адресов на физические", "Память на флешке", "Кэш браузера", "Облачное хранилище"], "a": 0}, {"q": "Что такое взаимоблокировка (deadlock)?", "opts": ["Ситуация, когда процессы бесконечно ждут ресурсы друг друга", "Ошибка синтаксиса", "Переполнение диска", "Сбой сети"], "a": 0}, {"q": "Для чего нужен семафор?", "opts": ["Это примитив синхронизации для управления доступом к ресурсу", "Для отрисовки графики", "Для хранения файлов", "Для компиляции кода"], "a": 0}, {"q": "Чем стек отличается от кучи (heap)?", "opts": ["Стек — для локальных переменных и вызовов, куча — для динамической памяти", "Стек больше кучи всегда", "Куча работает только в ОЗУ, стек — на диске", "Разницы нет"], "a": 0}, {"q": "Что такое ядро (kernel) операционной системы?", "opts": ["Центральная часть ОС, управляющая ресурсами и оборудованием", "Графический интерфейс", "Текстовый редактор", "Файл подкачки"], "a": 0}]}}, "slots": ["mdk0101_3", "mdk0101_3", "mdk0101_3", "mdk0101_4", "mdk0102", "mdk0102", "mdk0102", "sysprog", "sysprog", "mdk0103"]};
+const LETTERS = ['А','Б','В','Г','Д'];
+let mode = 'ticket';      // 'ticket' | 'topic'
+let topicKey = Object.keys(DB.pools)[0];
+let quiz = [];            // array of {poolLabel,q,opts,a}
+let answers = [];         // selected index or null
+let cur = 0;
 
-const state = {
-  mode: "study",
-  set: QUESTIONS.map(q => q.id),
-  current: 0,
-  answers: {},
-  starred: {},
-  examFinished: false,
-  reveal: false
-};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sample(n,k){return shuffle([...Array(n).keys()]).slice(0,k);}
 
-function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    answers: state.answers,
-    starred: state.starred
-  }));
-}
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return;
-    const parsed = JSON.parse(raw);
-    if(parsed.answers) state.answers = parsed.answers;
-    if(parsed.starred) state.starred = parsed.starred;
-  } catch(e) {}
-}
-function byId(id) { return QUESTIONS.find(q => q.id === id); }
-function currentSet() {
-  return state.set.map(byId).filter(Boolean);
-}
-function currentQuestion() {
-  return currentSet()[state.current] || currentSet()[0];
-}
-function answered(q) {
-  return Object.prototype.hasOwnProperty.call(state.answers, q.id);
-}
-function isCorrect(q) {
-  return answered(q) && Number(state.answers[q.id]) === q.correct;
-}
-function isWrong(q) {
-  return answered(q) && Number(state.answers[q.id]) !== q.correct;
-}
-function stats(set = currentSet()) {
-  let answeredCount = 0, correctCount = 0, wrongCount = 0;
-  set.forEach(q => {
-    if(answered(q)) {
-      answeredCount++;
-      if(isCorrect(q)) correctCount++; else wrongCount++;
-    }
-  });
-  return { total:set.length, answeredCount, correctCount, wrongCount };
-}
-function shuffle(arr) {
-  const copy=[...arr];
-  for(let i=copy.length-1;i>0;i--) {
-    const j=Math.floor(Math.random()*(i+1));
-    [copy[i],copy[j]]=[copy[j],copy[i]];
+function makeTicket(){
+  const need={};
+  DB.slots.forEach(s=>need[s]=(need[s]||0)+1);
+  const picks={};
+  for(const pk in need){
+    const len=DB.pools[pk].items.length;
+    picks[pk]=sample(len, Math.min(need[pk],len));
   }
-  return copy;
-}
-function setStudyMode(source="all") {
-  state.mode = "study";
-  let pool = QUESTIONS;
-  if(source !== "all") pool = QUESTIONS.filter(q => q.source === source);
-  state.set = pool.map(q => q.id);
-  state.current = 0;
-  state.examFinished = false;
-  state.reveal = false;
-  render();
-}
-function setExamMode(count, source="all") {
-  state.mode = "exam";
-  let pool = QUESTIONS;
-  if(source !== "all") pool = QUESTIONS.filter(q => q.source === source);
-  state.set = shuffle(pool.map(q => q.id)).slice(0, Math.min(count, pool.length));
-  state.current = 0;
-  state.examFinished = false;
-  state.reveal = false;
-  render();
-}
-function resetAll() {
-  if(!confirm("Сбросить все ответы и сложные вопросы?")) return;
-  state.answers = {};
-  state.starred = {};
-  state.current = 0;
-  state.reveal = false;
-  state.examFinished = false;
-  state.mode = "study";
-  state.set = QUESTIONS.map(q => q.id);
-  saveState();
-  render();
-}
-function filteredList() {
-  const search = document.getElementById("searchInput").value.trim().toLowerCase();
-  const filter = document.getElementById("filterSelect").value;
-  const sourceFilter = document.getElementById("sourceFilter").value;
-  const blockFilter = document.getElementById("blockFilter").value;
-
-  return currentSet().filter(q => {
-    const text = (q.q + " " + q.options.join(" ") + " " + q.source + " " + q.block).toLowerCase();
-    if(search && !text.includes(search) && String(q.num) !== search) return false;
-    if(sourceFilter !== "all" && q.source !== sourceFilter) return false;
-    if(blockFilter !== "all" && q.block !== blockFilter) return false;
-    if(filter === "unanswered" && answered(q)) return false;
-    if(filter === "correct" && !isCorrect(q)) return false;
-    if(filter === "wrong" && !isWrong(q)) return false;
-    if(filter === "starred" && !state.starred[q.id]) return false;
-    return true;
+  const used={}; const out=[];
+  DB.slots.forEach(s=>{
+    used[s]=used[s]||0;
+    const idx=picks[s][used[s]++ % picks[s].length];
+    const it=DB.pools[s].items[idx];
+    out.push({poolLabel:DB.pools[s].label, q:it.q, opts:it.opts, a:it.a});
   });
+  return out;
 }
-function chooseOption(i) {
-  const q = currentQuestion();
-  state.answers[q.id] = i;
-  if(state.mode === "study") state.reveal = true;
-  saveState();
-  render();
+
+function makeTopic(pk){
+  return shuffle(DB.pools[pk].items).map(it=>({poolLabel:DB.pools[pk].label,q:it.q,opts:it.opts,a:it.a}));
 }
-function move(step) {
-  const items = filteredList();
-  if(!items.length) return;
-  const q = currentQuestion();
-  const idx = items.findIndex(item => item.id === q.id);
-  const nextIndex = idx + step;
-  if(nextIndex >= 0 && nextIndex < items.length) {
-    const target = items[nextIndex];
-    state.current = currentSet().findIndex(item => item.id === target.id);
+
+function startQuiz(){
+  quiz = mode==='ticket' ? makeTicket() : makeTopic(topicKey);
+  answers = quiz.map(()=>null);
+  cur = 0;
+  renderQuiz();
+}
+
+const app = document.getElementById('app');
+
+function renderHome(){
+  const opts = Object.keys(DB.pools).map(k=>`<option value="${k}">${DB.pools[k].label} (${DB.pools[k].items.length})</option>`).join('');
+  app.innerHTML = `
+  <div class="card">
+    <div class="seg">
+      <button id="m-ticket" class="${mode==='ticket'?'active':''}">🎟️ Билет (10)</button>
+      <button id="m-topic" class="${mode==='topic'?'active':''}">📚 По теме</button>
+    </div>
+    <div id="mode-body"></div>
+  </div>`;
+  document.getElementById('m-ticket').onclick=()=>{mode='ticket';renderHome();};
+  document.getElementById('m-topic').onclick=()=>{mode='topic';renderHome();};
+  const body=document.getElementById('mode-body');
+  if(mode==='ticket'){
+    body.innerHTML=`
+      <p style="margin-top:0">Собирается билет из <b>10 вопросов</b> как на экзамене. Решай сам — правильные ответы покажутся в конце.</p>
+      <ul class="li">
+        <li>‖1–3 — МДК 01.01 (3 курс)</li>
+        <li>‖4 — МДК 01.01 (4 курс)</li>
+        <li>‖5–7 — МДК 01.02</li>
+        <li>‖8–9 — Системное программирование</li>
+        <li>‖10 — МДК 01.03</li>
+      </ul>
+      <div style="height:14px"></div>
+      <button class="btn" id="start">Старт — новый билет</button>`;
   } else {
-    const fallback = Math.max(0, Math.min(currentSet().length - 1, state.current + step));
-    state.current = fallback;
+    body.innerHTML=`
+      <p style="margin-top:0">Выбери тему и прорешай все её вопросы по порядку (вопросы перемешиваются).</p>
+      <select id="topic">${opts}</select>
+      <button class="btn" id="start">Начать тренировку</button>`;
+    const sel=document.getElementById('topic'); sel.value=topicKey;
+    sel.onchange=e=>topicKey=e.target.value;
   }
-  state.reveal = false;
-  render();
-}
-function updateTopStats() {
-  const s = stats(currentSet());
-  document.getElementById("answeredCount").textContent = s.answeredCount;
-  document.getElementById("correctCount").textContent = s.correctCount;
-  document.getElementById("wrongCount").textContent = s.wrongCount;
-  document.getElementById("totalCount").textContent = currentSet().length;
-  document.getElementById("starredCount").textContent = Object.keys(state.starred).length;
-  document.getElementById("bar").style.width = ((s.answeredCount / Math.max(1, s.total)) * 100).toFixed(1) + "%";
-}
-function renderQuestion() {
-  const q = currentQuestion();
-  if(!q) return;
-  const set = currentSet();
-  const chosen = state.answers[q.id];
-  document.getElementById("qnum").textContent = q.displayNum;
-  document.getElementById("sourcePill").textContent = q.source;
-  document.getElementById("blockPill").textContent = q.block;
-  document.getElementById("modePill").textContent = state.mode === "study" ? "Обучение" : (state.examFinished ? "Экзамен завершён" : "Экзамен");
-  document.getElementById("progressPill").textContent = (state.current + 1) + " / " + set.length;
-  document.getElementById("qtitle").textContent = q.q;
-
-  let status = "Без ответа";
-  if(answered(q)) status = isCorrect(q) ? "Верно" : "Ошибка";
-  if(state.mode === "exam" && !state.examFinished && answered(q)) status = "Ответ выбран";
-  document.getElementById("statusPill").textContent = status;
-
-  const options = document.getElementById("options");
-  options.innerHTML = "";
-  q.options.forEach((opt, i) => {
-    const btn = document.createElement("button");
-    btn.className = "option";
-    if(chosen === i) btn.classList.add("selected");
-
-    if((state.mode === "study" && answered(q)) || (state.mode === "exam" && state.examFinished)) {
-      if(i === q.correct) btn.classList.add("correct");
-      if(chosen === i && i !== q.correct) btn.classList.add("wrong");
-    }
-
-    btn.innerHTML = `<b>${q.labels[i]}.</b> ${opt}`;
-    btn.onclick = () => chooseOption(i);
-    options.appendChild(btn);
-  });
-
-  const showAnswer = (state.mode === "study" && state.reveal) || (state.mode === "exam" && state.examFinished);
-  const answerBox = document.getElementById("answerBox");
-  answerBox.classList.toggle("show", showAnswer);
-  document.getElementById("answerTitle").textContent = "Правильный ответ: " + q.labels[q.correct] + ". " + q.options[q.correct];
-  document.getElementById("answerNote").textContent = q.note || "";
-
-  document.getElementById("toggleAnswerBtn").style.display = state.mode === "study" ? "inline-block" : "none";
-  document.getElementById("submitExamBtn").style.display = state.mode === "exam" && !state.examFinished ? "inline-block" : "none";
-  document.getElementById("starBtn").textContent = state.starred[q.id] ? "★ Убрать из сложных" : "★ В сложные";
-}
-function renderList() {
-  const list = document.getElementById("questionList");
-  list.innerHTML = "";
-  const currentId = currentQuestion()?.id;
-  filteredList().forEach(q => {
-    const div = document.createElement("div");
-    div.className = "item" + (q.id === currentId ? " active" : "");
-    const status = isCorrect(q) ? "✓" : (isWrong(q) ? "✕" : "•");
-    const star = state.starred[q.id] ? " ★" : "";
-    const chosen = answered(q) ? q.labels[state.answers[q.id]] : "—";
-    div.innerHTML = `
-      <div class="item-line"><b>${q.displayNum}</b><span>${status}${star}</span></div>
-      <div style="margin-top:6px">${q.q}</div>
-      <div class="tiny" style="margin-top:6px">${q.source} · ${q.block}</div>
-      <div class="tiny" style="margin-top:4px">Ответ: ${chosen}</div>
-    `;
-    div.onclick = () => {
-      state.current = currentSet().findIndex(item => item.id === q.id);
-      state.reveal = false;
-      render();
-    };
-    list.appendChild(div);
-  });
-}
-function finishExam() {
-  state.examFinished = true;
-  state.reveal = false;
-  saveState();
-  render();
-  const s = stats(currentSet());
-  alert(`Экзамен завершён!\nПравильных: ${s.correctCount} из ${s.total}\nПроцент: ${Math.round((s.correctCount / Math.max(1,s.total)) * 100)}%`);
-}
-function render() {
-  if(state.current >= currentSet().length) state.current = 0;
-  updateTopStats();
-  renderQuestion();
-  renderList();
-  saveState();
+  document.getElementById('start').onclick=startQuiz;
 }
 
-document.getElementById("prevBtn").onclick = () => move(-1);
-document.getElementById("nextBtn").onclick = () => move(1);
-document.getElementById("randomBtn").onclick = () => {
-  state.current = Math.floor(Math.random() * currentSet().length);
-  state.reveal = false;
-  render();
-};
-document.getElementById("studyBtn").onclick = () => setStudyMode("all");
-document.getElementById("exam10Btn").onclick = () => setExamMode(10, "all");
-document.getElementById("examAllBtn").onclick = () => setExamMode(QUESTIONS.length, "all");
-document.getElementById("examSem1Btn").onclick = () => setExamMode(QUESTIONS.filter(q => q.source === "Семестр 1").length, "Семестр 1");
-document.getElementById("examSem2Btn").onclick = () => setExamMode(QUESTIONS.filter(q => q.source === "Семестр 2").length, "Семестр 2");
-document.getElementById("toggleAnswerBtn").onclick = () => {
-  state.reveal = !state.reveal;
-  render();
-};
-document.getElementById("submitExamBtn").onclick = finishExam;
-document.getElementById("starBtn").onclick = () => {
-  const q = currentQuestion();
-  if(state.starred[q.id]) delete state.starred[q.id];
-  else state.starred[q.id] = true;
-  saveState();
-  render();
-};
-document.getElementById("resetBtn").onclick = resetAll;
-document.getElementById("searchInput").oninput = render;
-document.getElementById("filterSelect").onchange = render;
-document.getElementById("sourceFilter").onchange = render;
-document.getElementById("blockFilter").onchange = render;
+function renderQuiz(){
+  const item=quiz[cur];
+  const pct=Math.round((cur)/quiz.length*100);
+  const optsHtml=item.opts.map((o,i)=>`
+    <div class="opt ${answers[cur]===i?'sel':''}" data-i="${i}">
+      <div class="mark">${LETTERS[i]||i+1}</div><div class="txt">${esc(o)}</div>
+    </div>`).join('');
+  app.innerHTML=`
+  <div class="card">
+    <div class="meta"><span>Вопрос ${cur+1} из ${quiz.length}</span><span class="tag">${esc(item.poolLabel)}</span></div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="q">${esc(item.q)}</div>
+    ${optsHtml}
+    <div style="height:6px"></div>
+    <div class="row">
+      <button class="btn secondary" id="prev" ${cur===0?'disabled':''}>← Назад</button>
+      <button class="btn" id="next">${cur===quiz.length-1?'Завершить ✓':'Далее →'}</button>
+    </div>
+    <div class="hint">Можно пропускать и возвращаться. Результат и правильные ответы — в конце.</div>
+  </div>`;
+  app.querySelectorAll('.opt').forEach(el=>el.onclick=()=>{answers[cur]=+el.dataset.i;renderQuiz();});
+  document.getElementById('prev').onclick=()=>{if(cur>0){cur--;renderQuiz();}};
+  document.getElementById('next').onclick=()=>{
+    if(cur===quiz.length-1){renderResults();}else{cur++;renderQuiz();window.scrollTo(0,0);}
+  };
+  window.scrollTo(0,0);
+}
 
-loadState();
-render();
+function renderResults(){
+  let correct=0;
+  quiz.forEach((it,i)=>{if(answers[i]===it.a)correct++;});
+  const total=quiz.length;
+  const pct=Math.round(correct/total*100);
+  const emoji = pct>=90?'🏆':pct>=70?'👍':pct>=50?'🙂':'💪';
+  const reviews=quiz.map((it,i)=>{
+    const ua=answers[i];
+    const ok=ua===it.a;
+    const optsHtml=it.opts.map((o,j)=>{
+      let cls='opt';
+      if(j===it.a)cls+=' correct';
+      else if(j===ua)cls+=' wrong';
+      return `<div class="${cls}"><div class="mark">${LETTERS[j]||j+1}</div><div class="txt">${esc(o)}</div></div>`;
+    }).join('');
+    return `
+    <div class="card">
+      <div class="rev-head">
+        <span class="tag">${i+1}. ${esc(it.poolLabel)}</span>
+        <span class="badge ${ok?'ok':'no'}">${ok?'Верно':'Ошибка'}</span>
+      </div>
+      <div class="rev-q">${esc(it.q)}</div>
+      ${optsHtml}
+      <div class="hint">${ua===null?'Ты не ответил. ':''}Правильный ответ: <b>${LETTERS[it.a]||it.a+1}</b> — ${esc(it.opts[it.a])}</div>
+    </div>`;
+  }).join('');
+  app.innerHTML=`
+  <div class="card center">
+    <div class="ring">${emoji}</div>
+    <div class="score"><div class="big">${correct} / ${total}</div><div class="pct">${pct}% правильных ответов</div></div>
+    <div style="height:14px"></div>
+    <div class="row">
+      <button class="btn" id="again">🔁 Новый билет</button>
+      <button class="btn secondary" id="home">🏠 Меню</button>
+    </div>
+  </div>
+  <h2 style="font-size:18px;margin:18px 4px 10px">Разбор ответов</h2>
+  ${reviews}
+  <div class="row" style="margin-top:6px">
+    <button class="btn" id="again2">🔁 Новый билет</button>
+    <button class="btn secondary" id="home2">🏠 Меню</button>
+  </div>`;
+  document.getElementById('again').onclick=startQuiz;
+  document.getElementById('again2').onclick=startQuiz;
+  document.getElementById('home').onclick=renderHome;
+  document.getElementById('home2').onclick=renderHome;
+  window.scrollTo(0,0);
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// theme
+const themeBtn=document.getElementById('theme');
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='light'?'☀️':'🌙';try{localStorage.setItem('pm01-theme',t);}catch(e){}}
+let saved='dark';try{saved=localStorage.getItem('pm01-theme')||'dark';}catch(e){}
+applyTheme(saved);
+themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='light'?'dark':'light');
+
+renderHome();
 </script>
 </body>
 </html>
